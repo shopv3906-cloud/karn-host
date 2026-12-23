@@ -4,33 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DROP HOSTING 2026 — karn_suchanon</title>
-  <!-- ไลบรารี LZ-String ตัวเต็มสำหรับบีบอัดโค้ดลงลิงก์ -->
-  <script src="https://cloudflare.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
   <style>
-    :root {
-      --bg-main: #090c10;
-      --bg-card: #12161f;
-      --bg-input: #0b0e14;
-      --border: #232938;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-purple: #4f46e5;
-      --accent-green: #10b981;
-      --accent-blue: #0284c7;
-      --accent-red: #ef4444;
-      --accent-gold: #facc15;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      background-color: #0b0e14;
+      color: #ffffff;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -38,334 +23,389 @@
       padding: 16px;
     }
 
-    .app-wrapper {
-      width: 100%;
-      max-width: 520px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-    }
-
-    .brand-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .brand-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .owner-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .owner-tag {
-      display: inline-block;
-      background: #1a202e;
-      border: 1px solid var(--border);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .admin-btn {
-      background: #272038;
-      border: 1px solid #6d28d9;
-      color: #ddd6fe;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .status-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #0e1522;
-      border: 1px solid #1e293b;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      background: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #4ade80;
-      flex-shrink: 0;
-    }
-
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-input);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin: 16px 0;
-    }
-
-    .mode-btn {
-      padding: 10px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--accent-purple);
-      color: #ffffff;
-    }
-
-    .field-input, .code-editor {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text-main);
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .code-editor {
-      min-height: 180px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      resize: vertical;
-    }
-
-    .drop-zone {
-      display: none;
-      border: 2px dashed var(--border);
-      background: var(--bg-input);
-      border-radius: 12px;
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
-    .deploy-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(90deg, #10b981 0%, #4f46e5 100%);
-      cursor: pointer;
-      margin-bottom: 22px;
-    }
-
-    .list-header {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .project-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      word-break: break-word;
-    }
-
-    .action-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-sm {
-      flex: 1;
-      min-width: 82px;
-      padding: 9px 10px;
-      border: none;
-      border-radius: 8px;
-      color: #ffffff;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-play { background: var(--accent-green); }
-    .btn-link { background: var(--accent-blue); }
-    .btn-qr   { background: #7c3aed; }
-    .btn-del  { background: var(--accent-red); flex: 0.55; min-width: 60px; }
-
-    .empty-state {
-      text-align: center;
-      padding: 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-    }
-
-    /* Fullscreen Isolated Sandbox */
-    #sandbox-overlay {
-      display: none;
+    /* หน้าจอแสดงผลเว็บไซต์ที่ถูกสร้าง (เต็มจอ 100% ไม่ทับหน้าหลัก) */
+    #hosted-screen {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       background: #ffffff;
-      z-index: 999999;
+      z-index: 99999;
+      display: none;
     }
 
-    #sandbox-frame {
+    #hosted-frame {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
 
-    #sandbox-back-btn {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 1000000;
-      background: rgba(15, 23, 42, 0.88);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+    /* กล่องแอปหลัก */
+    .app-card {
+      width: 100%;
+      max-width: 480px;
+      background: #131824;
+      border: 1px solid #242d42;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
     }
 
-    /* Modals (QR & Admin Login) */
-    .modal-backdrop {
+    .brand-title {
+      text-align: center;
+      color: #fbbf24;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .owner-pill {
+      background: #1c2436;
+      border: 1px solid #2e3a56;
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .admin-btn {
+      background: #1c2436;
+      border: 1px solid #475569;
+      color: #fbbf24;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .admin-btn:hover {
+      background: #28334d;
+    }
+
+    .admin-btn:active {
+      transform: scale(0.96);
+    }
+
+    .status-banner {
+      background: #171f30;
+      border: 1px solid #283552;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .green-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      flex-shrink: 0;
+    }
+
+    /* แท็บสลับโหมด */
+    .mode-tabs {
+      display: flex;
+      background: #0d111a;
+      border: 1px solid #1f283d;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-tab.active {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    /* ช่องกรอกข้อมูล */
+    .field-input,
+    .code-area {
+      width: 100%;
+      background: #0d111a;
+      border: 1px solid #26324d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .field-input:focus,
+    .code-area:focus {
+      border-color: #6366f1;
+    }
+
+    .code-area {
+      height: 190px;
+      font-family: Consolas, Monaco, monospace;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .upload-zone {
       display: none;
+      border: 2px dashed #2e3b59;
+      background: #0d111a;
+      border-radius: 12px;
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .upload-zone p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* ปุ่มสร้างเว็บหลัก */
+    .deploy-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #4f46e5);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4);
+      transition: 0.2s;
+    }
+
+    .deploy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .deploy-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* รายการโปรเจกต์ */
+    .projects-wrapper {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #1e273b;
+    }
+
+    .projects-heading {
+      color: #38bdf8;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .empty-text {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 14px 0;
+    }
+
+    .project-item {
+      background: #182032;
+      border: 1px solid #283552;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .project-link {
+      display: block;
+      background: #0d111a;
+      color: #38bdf8;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .act-btn {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .act-open { background: #10b981; }
+    .act-copy { background: #3b82f6; }
+    .act-qr   { background: #8b5cf6; }
+    .act-del  { background: #ef4444; flex: 0.45; }
+
+    /* หน้าต่าง Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
-      z-index: 99999;
-      align-items: center;
+      display: none;
       justify-content: center;
+      align-items: center;
+      z-index: 10000;
       padding: 16px;
     }
 
     .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 360px;
+      background: #131824;
+      border: 1px solid #2e3b59;
       border-radius: 18px;
       padding: 20px;
-      width: 100%;
-      max-width: 340px;
       text-align: center;
     }
 
-    .modal-card img {
+    .modal-card h3 {
+      color: #fbbf24;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .close-modal-btn {
+      width: 100%;
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #qr-preview {
       width: 200px;
       height: 200px;
       background: #ffffff;
-      padding: 10px;
+      padding: 8px;
       border-radius: 12px;
-      margin: 14px 0;
+      margin: 10px auto;
+      display: block;
     }
   </style>
 </head>
 <body>
 
-  <!-- หน้าหลักจัดการโฮสติ้ง -->
-  <div class="app-wrapper" id="main-panel">
-    <div class="brand-header">
-      <div class="brand-title">⚡ DROP HOSTING 2026</div>
-      <div class="owner-bar">
-        <div class="owner-tag">เจ้าของเว็บ: karn_suchanon</div>
-        <button class="admin-btn" onclick="openAdminModal()">🔐 หลังบ้าน</button>
-      </div>
-      <div class="status-banner">
-        <span class="status-dot"></span>
-        <span>NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด</span>
-      </div>
+  <!-- หน้าแสดงผลเต็มจอเมื่อเปิดลิงก์โปรเจกต์ -->
+  <div id="hosted-screen">
+    <iframe id="hosted-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
+  </div>
+
+  <!-- หน้าหลัก DROP HOSTING 2026 -->
+  <div class="app-card" id="builder-screen">
+    <h1 class="brand-title">⚡ DROP HOSTING 2026</h1>
+
+    <div class="top-bar">
+      <span class="owner-pill">เจ้าของเว็บ: karn_suchanon</span>
+      <button type="button" class="admin-btn" id="open-admin-btn">🔐 หลังบ้าน</button>
+    </div>
+
+    <div class="status-banner">
+      <span class="green-dot"></span>
+      <span>NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด</span>
     </div>
 
     <div class="mode-tabs">
-      <button class="mode-btn active" id="btn-tab-paste" onclick="setInputMode('paste')">วางโค้ด (Paste)</button>
-      <button class="mode-btn" id="btn-tab-file" onclick="setInputMode('file')">อัปโหลด (.html)</button>
+      <button type="button" class="mode-tab active" id="btn-tab-paste">วางโค้ด (Paste)</button>
+      <button type="button" class="mode-tab" id="btn-tab-upload">อัปโหลด (.html)</button>
     </div>
 
-    <input type="text" class="field-input" id="input-title" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
+    <input type="text" id="project-name-input" class="field-input" placeholder="ตั้งชื่อเว็บไซต์ (เช่น เกม, ร้านค้า)" spellcheck="false" />
 
     <div id="box-paste">
-      <textarea class="code-editor" id="input-code" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
+      <textarea id="html-input" class="code-area" placeholder="วางโค้ด HTML ของคุณที่นี่..." spellcheck="false"></textarea>
     </div>
 
-    <div class="drop-zone" id="box-file" onclick="document.getElementById('file-picker').click()">
-      <div id="file-status">📁 คลิกเพื่อเลือกไฟล์ .html จากเครื่อง</div>
-      <input type="file" id="file-picker" accept=".html,.htm" style="display:none" onchange="onFilePicked(event)" />
+    <div id="box-upload" class="upload-zone">
+      <div style="font-size: 30px;">📄</div>
+      <p id="upload-status-text">แตะเพื่อเลือกไฟล์ .html จากเครื่อง</p>
+      <input type="file" id="html-file-input" accept=".html,.htm" style="display: none;" />
     </div>
 
-    <button class="deploy-btn" onclick="deployNewSite()">⚡ สร้างและรันเว็บไซต์ทันที</button>
+    <button type="button" class="deploy-btn" id="create-site-btn">⚡ สร้างและรันเว็บไซต์ทันที</button>
 
-    <div class="list-header">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="site-count">0</span>)</div>
-    <div id="site-list"></div>
+    <div class="projects-wrapper">
+      <div class="projects-heading">🌐 โปรเจกต์ที่ออนไลน์อยู่ ( <span id="online-count">0</span> )</div>
+      <div id="projects-container"></div>
+    </div>
   </div>
 
-  <!-- หน้าจอรันเว็บไซต์แยกอิสระ 100% -->
-  <div id="sandbox-overlay">
-    <button id="sandbox-back-btn" onclick="exitSandbox()">✕ กลับหน้าจัดการ</button>
-    <iframe id="sandbox-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin allow-top-navigation-by-user-activation"></iframe>
-  </div>
-
-  <!-- หน้าต่างแสดง QR Code -->
-  <div class="modal-backdrop" id="qr-backdrop" onclick="if(event.target===this) this.style.display='none'">
+  <!-- Modal ระบบหลังบ้าน -->
+  <div class="modal-bg" id="admin-modal">
     <div class="modal-card">
-      <div id="qr-project-name" style="font-weight:700; color:#facc15;">สแกนเพื่อเปิดเว็บ</div>
-      <img id="qr-image" src="" alt="QR Code" />
-      <button class="btn-sm btn-del" style="width:100%" onclick="document.getElementById('qr-backdrop').style.display='none'">ปิดหน้าต่าง</button>
-    </div>
-  </div>
+      <h3>🔐 ระบบจัดการหลังบ้าน</h3>
 
-  <!-- หน้าต่างเข้าสู่ระบบหลังบ้าน (เจ้าของเว็บ) -->
-  <div class="modal-backdrop" id="admin-backdrop" onclick="if(event.target===this) this.style.display='none'">
-    <div class="modal-card">
-      <div style="font-weight:700; font-size:1.1rem; color:#facc15; margin-bottom:12px;">🔐 เข้าสู่ระบบหลังบ้าน</div>
-      <div id="admin-login-view">
-        <input type="password" class="field-input" id="admin-pass-input" placeholder="กรอกรหัสผ่านหลังบ้าน..." style="text-align:center;" />
-        <button class="btn-sm btn-play" style="width:100%; padding:11px; margin-bottom:8px;" onclick="verifyAdmin()">เข้าสู่ระบบ</button>
+      <div id="admin-step-login">
+        <p class="modal-desc">กรอกรหัสผ่านผู้ดูแลระบบ<br>(รหัสผ่านเริ่มต้นคือ <strong>1234</strong>)</p>
+        <input type="password" id="admin-password-field" class="field-input" placeholder="ใส่รหัสผ่าน..." />
+        <button type="button" class="deploy-btn" id="admin-login-submit">เข้าสู่ระบบหลังบ้าน</button>
       </div>
-      <div id="admin-panel-view" style="display:none; text-align:left; font-size:0.9rem;">
+
+      <div id="admin-step-panel" style="display: none; text-align: left;">
+        <p style="font-size: 13px; color: #10b981; margin-bottom: 12px; text-align: center;">✅ ยืนยันตัวตนสำเร็จ (karn_suchanon)</p>
+        <label style="font-size: 12px; color: #94a3b8; display: block; margin-bottom: 4px;">เปลี่ยนรหัสผ่านหลังบ้านใหม่:</label>
+        <input type="text" id="new-password-field" class="field-input" placeholder="พิมพ์รหัสผ่านใหม่..." />
