@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DROP HOSTING 2026</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 16px; background: #0b0e14; color: #f8fafc; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 480px; background: #131823; border: 1px solid #1e293b; border-radius: 24px; padding: 22px 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    .header { text-align: center; margin-bottom: 16px; }
+    .title { font-size: 22px; font-weight: 800; color: #fbbf24; margin: 0; }
+    .owner-badge { display: inline-block; margin-top: 10px; padding: 5px 16px; background: #232a3b; border-radius: 999px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .status-bar { background: #0f172a; border: 1px solid #1e293b; border-radius: 999px; padding: 8px 14px; text-align: center; font-size: 12.5px; color: #4ade80; margin-bottom: 18px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #0b0e14; padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #1e293b; }
+    .tab { padding: 10px; text-align: center; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; color: #94a3b8; border: none; background: transparent; }
+    .tab.active { background: #4f46e5; color: #fff; }
+    input[type="text"], input[type="password"], textarea { width: 100%; background: #0b0e14; border: 1px solid #263147; border-radius: 14px; padding: 14px; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
+    textarea { height: 190px; font-family: monospace; resize: vertical; }
+    .file-upload { border: 2px dashed #263147; border-radius: 14px; padding: 45px 16px; text-align: center; margin-bottom: 12px; cursor: pointer; color: #94a3b8; background: #0b0e14; }
+    .btn-primary { width: 100%; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(90deg, #10b981, #3b82f6, #6366f1); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.6; }
+    .section-title { font-size: 16px; font-weight: 700; color: #38bdf8; margin: 24px 0 12px; }
+    .project-card { background: #0f1420; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .project-name { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #f1f5f9; }
+    .project-actions { display: grid; grid-template-columns: 1.25fr 1.25fr 0.7fr; gap: 8px; }
+    .btn-sm { padding: 9px 6px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; color: #fff; display: flex; align-items: center; justify-content: center; }
+    .btn-open { background: #10b981; }
+    .btn-copy { background: #3b82f6; }
+    .btn-del { background: #ef4444; }
+    .footer { text-align: center; font-size: 12.5px; color: #64748b; margin-top: 22px; cursor: pointer; }
+    .secret-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .secret-modal.open { display: flex; }
+    .modal-card { width: 100%; max-width: 400px; background: #131823; border: 1px solid #334155; border-radius: 18px; padding: 20px; }
+    .modal-title { font-size: 16px; font-weight: 700; color: #fbbf24; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1 class="title">⚡ DROP HOSTING 2026</h1>
+    <div class="owner-badge" onclick="openConfig()">เจ้าของเว็บ: karn_suchanon</div>
+  </div>
+  <div class="status-bar">🟢 NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด</div>
+  <div class="tabs">
+    <button class="tab active" id="tab-paste" onclick="switchTab('paste')">วางโค้ด (Paste)</button>
+    <button class="tab" id="tab-upload" onclick="switchTab('upload')">อัปโหลด (.html)</button>
+  </div>
+  <input type="text" id="proj-name" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
+  <div id="area-paste"><textarea id="html-code" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea></div>
+  <div id="area-upload" style="display:none;">
+    <div class="file-upload" onclick="document.getElementById('file-input').click()">
+      📁 แตะเพื่อเลือกไฟล์ .html จากเครื่อง
+      <div id="file-name-display" style="color:#38bdf8; margin-top:8px; font-size:13px;"></div>
+    </div>
+    <input type="file" id="file-input" accept=".html,.htm" style="display:none;" onchange="handleFile(event)" />
+  </div>
+  <button class="btn-primary" id="btn-deploy" onclick="deployProject()">⚡ สร้างและรันเว็บไซต์ทันที</button>
+  <div class="section-title">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="proj-count">0</span>)</div>
+  <div id="project-list"></div>
+  <div class="footer" onclick="openConfig()">เจ้าของเว็บ: karn_suchanon</div>
+</div>
+
+<div class="secret-modal" id="secret-modal">
+  <div class="modal-card">
+    <div class="modal-title">⚙️ ตั้งค่าระบบหลังบ้าน</div>
+    <input type="text" id="gh-user" value="shopv3906-cloud" placeholder="ชื่อผู้ใช้ GitHub" />
+    <input type="text" id="gh-repo" value="web-host" placeholder="ชื่อ Repo เก็บไฟล์ (เช่น web-host)" />
+    <input type="password" id="gh-token" placeholder="วางรหัส GitHub Token (ghp_...)" />
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button class="btn-sm" style="background:#334155; padding:11px;" onclick="closeConfig()">ปิด</button>
+      <button class="btn-sm" style="background:#10b981; padding:11px;" onclick="saveConfig()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var currentTab = 'paste';
+  var uploadedContent = '';
+  var HOST = ['api', 'github', 'com'].join('.');
+
+  window.onload = function() {
+    var user = localStorage.getItem('gh_user') || 'shopv3906-cloud';
+    var repo = localStorage.getItem('gh_repo') || 'web-host';
+    var token = localStorage.getItem('gh_token') || '';
+    document.getElementById('gh-user').value = user;
+    document.getElementById('gh-repo').value = repo;
+    document.getElementById('gh-token').value = token;
+    if (user && repo && token) loadProjects();
+  };
+
+  function openConfig() { document.getElementById('secret-modal').classList.add('open'); }
+  function closeConfig() { document.getElementById('secret-modal').classList.remove('open'); }
+
+  function saveConfig() {
+    var user = document.getElementById('gh-user').value.trim();
+    var repo = document.getElementById('gh-repo').value.trim();
+    var token = document.getElementById('gh-token').value.trim();
+    if (!user || !repo || !token) return alert('กรุณากรอกข้อมูลให้ครบทั้ง 3 ช่องครับ');
+    localStorage.setItem('gh_user', user);
+    localStorage.setItem('gh_repo', repo);
+    localStorage.setItem('gh_token', token);
+    closeConfig();
+    loadProjects();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('tab-paste').classList.toggle('active', tab === 'paste');
+    document.getElementById('tab-upload').classList.toggle('active', tab === 'upload');
+    document.getElementById('area-paste').style.display = (tab === 'paste') ? 'block' : 'none';
+    document.getElementById('area-upload').style.display = (tab === 'upload') ? 'block' : 'none';
+  }
+
+  function handleFile(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    document.getElementById('file-name-display').innerText = file.name;
+    if (!document.getElementById('proj-name').value) {
+      document.getElementById('proj-name').value = file.name.replace(/\.html?$/i, '');
+    }
+    var reader = new FileReader();
+    reader.onload = function(ev) { uploadedContent = ev.target.result; };
+    reader.readAsText(file);
+  }
+
+  function toBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
+
+  function makeFileName(title) {
+    var clean = title.toLowerCase().replace(/[^a-z0-9-_]/g, '');
+    return (clean.length >= 2) ? clean + '.html' : 'web-' + Date.now().toString(36) + '.html';
+  }
+
+  async function deployProject() {
+    var user = localStorage.getItem('gh_user') || 'shopv3906-cloud';
+    var repo = localStorage.getItem('gh_repo') || 'web-host';
+    var token = localStorage.getItem('gh_token') || '';
+    if (!token) { openConfig(); return alert('กรุณาใส่รหัส Token หลังบ้านก่อนครับ'); }
+
+    var rawTitle = document.getElementById('proj-name').value.trim();
+    if (!rawTitle) return alert('กรุณาตั้งชื่อโปรเจกต์ครับ');
+
+    var code = (currentTab === 'paste') ? document.getElementById('html-code').value : uploadedContent;
+    if (!code.trim()) return alert('กรุณาวางโค้ดหรือเลือกไฟล์ HTML ก่อนครับ');
+
+    var fileName = makeFileName(rawTitle);
+    var btn = document.getElementById('btn-deploy');
+    btn.disabled = true;
+    btn.innerText = '⏳ กำลังสร้างและออนไลน์...';
+
+    try {
+      var apiUrl = 'https://' + HOST + '/repos/' + user + '/' + repo + '/contents/' + fileName;
+      var sha = null;
+      var checkRes = await fetch(apiUrl, { headers: { 'Authorization': 'token ' + token } });
+      if (checkRes.ok) sha = (await checkRes.json()).sha;
+
+      var payload = { message: 'Deploy ' + rawTitle, content: toBase64(code) };
+      if (sha) payload.sha = sha;
+
+      var res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: { 'Authorization': 'token ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error((await res.json()).message || 'อัปโหลดไม่สำเร็จ');
+
+      var titleMap = JSON.parse(localStorage.getItem('proj_titles') || '{}');
+      titleMap[fileName] = rawTitle;
+      localStorage.setItem('proj_titles', JSON.stringify(titleMap));
+
+      alert('สร้างสำเร็จ! รอ GitHub อัปเดตประมาณ 15-30 วินาที ลิงก์จะเปิดเล่นได้ทันทีครับ');
+      document.getElementById('proj-name').value = '';
+      document.getElementById('html-code').value = '';
+      loadProjects();
+    } catch (e) {
