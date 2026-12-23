@@ -1,201 +1,145 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DROP HOSTING 2026</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 16px; background: #0b0e14; color: #f8fafc; display: flex; justify-content: center; }
-    .box { width: 100%; max-width: 480px; background: #131823; border: 1px solid #1e293b; border-radius: 24px; padding: 22px 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-    .head { text-align: center; margin-bottom: 16px; }
-    .title { font-size: 22px; font-weight: 800; color: #fbbf24; margin: 0; }
-    .badge { display: inline-block; margin-top: 10px; padding: 5px 16px; background: #232a3b; border-radius: 999px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
-    .status { background: #0f172a; border: 1px solid #1e293b; border-radius: 999px; padding: 8px 14px; text-align: center; font-size: 12.5px; color: #4ade80; margin-bottom: 18px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #0b0e14; padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #1e293b; }
-    .tab { padding: 10px; text-align: center; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; color: #94a3b8; border: none; background: transparent; }
-    .tab.active { background: #4f46e5; color: #fff; }
-    input, textarea { width: 100%; background: #0b0e14; border: 1px solid #263147; border-radius: 14px; padding: 14px; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
-    textarea { height: 180px; font-family: monospace; resize: vertical; }
-    .upload { border: 2px dashed #263147; border-radius: 14px; padding: 40px 16px; text-align: center; margin-bottom: 12px; cursor: pointer; color: #94a3b8; background: #0b0e14; }
-    .btn { width: 100%; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(90deg, #10b981, #3b82f6, #6366f1); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .btn:disabled { opacity: 0.6; }
-    .sec { font-size: 16px; font-weight: 700; color: #38bdf8; margin: 24px 0 12px; }
-    .card { background: #0f1420; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .cname { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #f1f5f9; }
-    .acts { display: grid; grid-template-columns: 1.25fr 1.25fr 0.7fr; gap: 8px; }
-    .bsm { padding: 9px 6px; border: none; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; color: #fff; display: flex; align-items: center; justify-content: center; }
-    .bopen { background: #10b981; }
-    .bcopy { background: #3b82f6; }
-    .bdel { background: #ef4444; }
-    .foot { text-align: center; font-size: 12.5px; color: #64748b; margin-top: 22px; cursor: pointer; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
-    .modal.open { display: flex; }
-    .mcard { width: 100%; max-width: 400px; background: #131823; border: 1px solid #334155; border-radius: 18px; padding: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DROP HOSTING 2026</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;padding:16px;background:#0b0e14;color:#f8fafc;display:flex;justify-content:center}
+.box{width:100%;max-width:480px;background:#131823;border:1px solid #1e293b;border-radius:24px;padding:22px 18px}
+.head{text-align:center;margin-bottom:16px}
+.title{font-size:22px;font-weight:800;color:#fbbf24;margin:0}
+.badge{display:inline-block;margin-top:10px;padding:5px 16px;background:#232a3b;border-radius:99px;font-size:13px;color:#cbd5e1;cursor:pointer}
+.status{background:#0f172a;border:1px solid #1e293b;border-radius:99px;padding:8px;text-align:center;font-size:12.5px;color:#4ade80;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0b0e14;padding:5px;border-radius:14px;margin-bottom:14px;border:1px solid #1e293b}
+.tab{padding:10px;text-align:center;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;color:#94a3b8;border:none;background:transparent}
+.tab.active{background:#4f46e5;color:#fff}
+input,textarea{width:100%;background:#0b0e14;border:1px solid #263147;border-radius:14px;padding:14px;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
+textarea{height:180px;font-family:monospace}
+.upload{border:2px dashed #263147;border-radius:14px;padding:40px 16px;text-align:center;margin-bottom:12px;cursor:pointer;color:#94a3b8;background:#0b0e14}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#10b981,#3b82f6,#6366f1);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.sec{font-size:16px;font-weight:700;color:#38bdf8;margin:24px 0 12px}
+.card{background:#0f1420;border:1px solid #1e293b;border-radius:16px;padding:14px;margin-bottom:12px}
+.cname{font-size:15px;font-weight:700;margin-bottom:12px;color:#f1f5f9}
+.acts{display:grid;grid-template-columns:1.25fr 1.25fr 0.7fr;gap:8px}
+.bsm{padding:9px 6px;border:none;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.bopen{background:#10b981}.bcopy{background:#3b82f6}.bdel{background:#ef4444}
+.foot{text-align:center;font-size:12.5px;color:#64748b;margin-top:22px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mcard{width:100%;max-width:400px;background:#131823;border:1px solid #334155;border-radius:18px;padding:20px}
+</style>
 </head>
 <body>
-
 <div class="box">
   <div class="head">
     <h1 class="title">⚡ DROP HOSTING 2026</h1>
-    <div class="badge" onclick="openCfg()">เจ้าของเว็บ: karn_suchanon</div>
+    <div class="badge" onclick="cfg(1)">เจ้าของเว็บ: karn_suchanon</div>
   </div>
   <div class="status">🟢 NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด</div>
   <div class="tabs">
-    <button class="tab active" id="t1" onclick="setTab(1)">วางโค้ด (Paste)</button>
-    <button class="tab" id="t2" onclick="setTab(2)">อัปโหลด (.html)</button>
+    <button class="tab active" id="t1" onclick="tab(1)">วางโค้ด (Paste)</button>
+    <button class="tab" id="t2" onclick="tab(2)">อัปโหลด (.html)</button>
   </div>
-  <input type="text" id="pname" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
+  <input type="text" id="pname" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)">
   <div id="a1"><textarea id="pcode" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea></div>
-  <div id="a2" style="display:none;">
-    <div class="upload" onclick="document.getElementById('finput').click()">
-      📁 แตะเพื่อเลือกไฟล์ .html จากเครื่อง
-      <div id="fname" style="color:#38bdf8; margin-top:8px; font-size:13px;"></div>
-    </div>
-    <input type="file" id="finput" accept=".html,.htm" style="display:none;" onchange="readFile(event)" />
+  <div id="a2" style="display:none">
+    <div class="upload" onclick="document.getElementById('finput').click()">📁 แตะเลือกไฟล์ .html<div id="fname" style="color:#38bdf8;margin-top:8px"></div></div>
+    <input type="file" id="finput" accept=".html,.htm" style="display:none" onchange="readF(event)">
   </div>
-  <button class="btn" id="bdeploy" onclick="deploy()">⚡ สร้างและรันเว็บไซต์ทันที</button>
+  <button class="btn" id="bdeploy" onclick="run()">⚡ สร้างและรันเว็บไซต์ทันที</button>
   <div class="sec">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="cnt">0</span>)</div>
   <div id="list"></div>
-  <div class="foot" onclick="openCfg()">เจ้าของเว็บ: karn_suchanon</div>
+  <div class="foot" onclick="cfg(1)">เจ้าของเว็บ: karn_suchanon</div>
 </div>
 
-<!-- หน้าต่างตั้งค่าหลังบ้าน (แตะคำว่า เจ้าของเว็บ: karn_suchanon เพื่อเปิด) -->
 <div class="modal" id="modal">
   <div class="mcard">
-    <div style="font-weight:700; color:#fbbf24; margin-bottom:12px;">⚙️ ตั้งค่าระบบหลังบ้าน</div>
-    <input type="text" id="u" value="shopv3906-cloud" placeholder="ชื่อผู้ใช้ GitHub" />
-    <input type="text" id="r" value="web-host" placeholder="ชื่อ Repo เก็บไฟล์ (web-host)" />
-    <input type="password" id="t" placeholder="วางรหัส Token (ghp_...)" />
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <button class="bsm" style="background:#334155; padding:11px;" onclick="closeCfg()">ปิด</button>
-      <button class="bsm" style="background:#10b981; padding:11px;" onclick="saveCfg()">บันทึก</button>
+    <div style="font-weight:700;color:#fbbf24;margin-bottom:12px">⚙️ ตั้งค่าระบบหลังบ้าน</div>
+    <input type="text" id="u" value="shopv3906-cloud" placeholder="GitHub User">
+    <input type="text" id="r" value="web-host" placeholder="Repo เก็บไฟล์ (web-host)">
+    <input type="password" id="t" placeholder="วาง Token (ghp_...)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="bsm" style="background:#334155;padding:11px" onclick="cfg(0)">ปิด</button>
+      <button class="bsm" style="background:#10b981;padding:11px" onclick="saveCfg()">บันทึก</button>
     </div>
   </div>
 </div>
 
 <script>
-  var mode = 1;
-  var fdata = '';
-  var API_HOST = ['api', 'github', 'com'].join('.');
-
-  window.onload = function() {
-    var u = localStorage.getItem('gh_u') || 'shopv3906-cloud';
-    var r = localStorage.getItem('gh_r') || 'web-host';
-    var t = localStorage.getItem('gh_t') || '';
-    document.getElementById('u').value = u;
-    document.getElementById('r').value = r;
-    document.getElementById('t').value = t;
-    if (t) loadList();
-  };
-
-  function openCfg() { document.getElementById('modal').classList.add('open'); }
-  function closeCfg() { document.getElementById('modal').classList.remove('open'); }
-
-  function saveCfg() {
-    var u = document.getElementById('u').value.trim();
-    var r = document.getElementById('r').value.trim();
-    var t = document.getElementById('t').value.trim();
-    if (!u || !r || !t) return alert('กรุณากรอกให้ครบทั้ง 3 ช่องครับ');
-    localStorage.setItem('gh_u', u);
-    localStorage.setItem('gh_r', r);
-    localStorage.setItem('gh_t', t);
-    closeCfg();
-    loadList();
-  }
-
-  function setTab(m) {
-    mode = m;
-    document.getElementById('t1').classList.toggle('active', m === 1);
-    document.getElementById('t2').classList.toggle('active', m === 2);
-    document.getElementById('a1').style.display = (m === 1) ? 'block' : 'none';
-    document.getElementById('a2').style.display = (m === 2) ? 'block' : 'none';
-  }
-
-  function readFile(e) {
-    var f = e.target.files[0];
-    if (!f) return;
-    document.getElementById('fname').innerText = f.name;
-    if (!document.getElementById('pname').value) {
-      document.getElementById('pname').value = f.name.replace(/\.html?$/i, '');
-    }
-    var rd = new FileReader();
-    rd.onload = function(ev) { fdata = ev.target.result; };
-    rd.readAsText(f);
-  }
-
-  async function deploy() {
-    var u = localStorage.getItem('gh_u') || 'shopv3906-cloud';
-    var r = localStorage.getItem('gh_r') || 'web-host';
-    var t = localStorage.getItem('gh_t') || '';
-    if (!t) { openCfg(); return alert('กรุณาใส่ Token ก่อนครับ'); }
-
-    var title = document.getElementById('pname').value.trim();
-    var code = (mode === 1) ? document.getElementById('pcode').value : fdata;
-    if (!title || !code.trim()) return alert('กรุณาใส่ชื่อโปรเจกต์และโค้ดให้ครบครับ');
-
-    var slug = title.toLowerCase().replace(/[^a-z0-9]/g, '');
-    var file = (slug.length > 1 ? slug : 'w' + Date.now().toString(36)) + '.html';
-    var btn = document.getElementById('bdeploy');
-    btn.disabled = true;
-    btn.innerText = '⏳ กำลังสร้าง...';
-
-    try {
-      var url = 'https://' + API_HOST + '/repos/' + u + '/' + r + '/contents/' + file;
-      var sha = null;
-      var ck = await fetch(url, { headers: { 'Authorization': 'token ' + t } });
-      if (ck.ok) sha = (await ck.json()).sha;
-
-      var body = {
-        message: 'Deploy ' + title,
-        content: btoa(unescape(encodeURIComponent(code)))
-      };
-      if (sha) body.sha = sha;
-
-      var res = await fetch(url, {
-        method: 'PUT',
-        headers: { 'Authorization': 'token ' + t, 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) throw new Error('อัปโหลดไม่ผ่าน เช็ก Token หรือชื่อ Repo (web-host)');
-
-      var map = JSON.parse(localStorage.getItem('pmap') || '{}');
-      map[file] = title;
-      localStorage.setItem('pmap', JSON.stringify(map));
-
-      alert('สร้างสำเร็จ! รอ GitHub อัปเดต 15-30 วินาที ลิงก์จะพร้อมเล่นทันทีครับ');
-      document.getElementById('pname').value = '';
-      document.getElementById('pcode').value = '';
-      loadList();
-    } catch (e) {
-      alert(e.message);
-    } finally {
-      btn.disabled = false;
-      btn.innerText = '⚡ สร้างและรันเว็บไซต์ทันที';
-    }
-  }
-
-  async function loadList() {
-    var u = localStorage.getItem('gh_u') || 'shopv3906-cloud';
-    var r = localStorage.getItem('gh_r') || 'web-host';
-    var t = localStorage.getItem('gh_t') || '';
-    if (!t) return;
-
-    var res = await fetch('https://' + API_HOST + '/repos/' + u + '/' + r + '/contents/', {
-      headers: { 'Authorization': 'token ' + t },
-      cache: 'no-store'
-    });
-    if (!res.ok) return;
-
-    var data = await res.json();
-    var files = Array.isArray(data) ? data.filter(function(f) { return f.name && f.name.endsWith('.html'); }) : [];
-    var map = JSON.parse(localStorage.getItem('pmap') || '{}');
-
-    document.getElementById('cnt').innerText = files.length;
-    var listEl = document.getElementById('list');
-    listEl.innerHTML = '';
-
-    files.forEach(function(f) {
-      var link = 'https://' + u + '.github.io/' + r + '/' + f.name;
-      var card = document.createElement('div');
+let mode=1,fdata='',host=['api','github','com'].join('.');
+window.onload=()=>{
+  ['u','r','t'].forEach(k=>{if(localStorage.getItem('g_'+k))document.getElementById(k).value=localStorage.getItem('g_'+k)});
+  if(localStorage.getItem('g_t'))load();
+};
+const cfg=s=>document.getElementById('modal').classList.toggle('open',!!s);
+function saveCfg(){
+  ['u','r','t'].forEach(k=>localStorage.setItem('g_'+k,document.getElementById(k).value.trim()));
+  cfg(0);load();
+}
+function tab(m){
+  mode=m;
+  document.getElementById('t1').classList.toggle('active',m===1);
+  document.getElementById('t2').classList.toggle('active',m===2);
+  document.getElementById('a1').style.display=m===1?'block':'none';
+  document.getElementById('a2').style.display=m===2?'block':'none';
+}
+function readF(e){
+  const f=e.target.files[0];if(!f)return;
+  document.getElementById('fname').innerText=f.name;
+  if(!document.getElementById('pname').value)document.getElementById('pname').value=f.name.replace(/\.html?$/i,'');
+  const rd=new FileReader();rd.onload=ev=>fdata=ev.target.result;rd.readAsText(f);
+}
+async function run(){
+  const u=localStorage.getItem('g_u')||'shopv3906-cloud',r=localStorage.getItem('g_r')||'web-host',t=localStorage.getItem('g_t');
+  if(!t){cfg(1);return alert('ใส่ Token ก่อนครับ');}
+  const title=document.getElementById('pname').value.trim();
+  const code=mode===1?document.getElementById('pcode').value:fdata;
+  if(!title||!code.trim())return alert('กรอกชื่อและโค้ดให้ครบครับ');
+  const slug=title.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const file=(slug.length>1?slug:'w'+Date.now().toString(36))+'.html';
+  const btn=document.getElementById('bdeploy');btn.disabled=true;btn.innerText='⏳ กำลังสร้าง...';
+  try{
+    const url='https://'+host+'/repos/'+u+'/'+r+'/contents/'+file;
+    let sha=null;const ck=await fetch(url,{headers:{Authorization:'token '+t}});
+    if(ck.ok)sha=(await ck.json()).sha;
+    const body={message:'Add '+title,content:btoa(unescape(encodeURIComponent(code)))};
+    if(sha)body.sha=sha;
+    const res=await fetch(url,{method:'PUT',headers:{Authorization:'token '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok)throw new Error('อัปโหลดไม่ผ่าน เช็ก Token หรือชื่อ Repo');
+    const map=JSON.parse(localStorage.getItem('pmap')||'{}');map[file]=title;localStorage.setItem('pmap',JSON.stringify(map));
+    alert('สำเร็จ! รอ 15 วิ ลิงก์พร้อมเล่นครับ');
+    document.getElementById('pname').value='';document.getElementById('pcode').value='';load();
+  }catch(e){alert(e.message);}finally{btn.disabled=false;btn.innerText='⚡ สร้างและรันเว็บไซต์ทันที';}
+}
+async function load(){
+  const u=localStorage.getItem('g_u')||'shopv3906-cloud',r=localStorage.getItem('g_r')||'web-host',t=localStorage.getItem('g_t');
+  if(!t)return;
+  const res=await fetch('https://'+host+'/repos/'+u+'/'+r+'/contents/',{headers:{Authorization:'token '+t},cache:'no-store'});
+  if(!res.ok)return;
+  const data=await res.json();
+  const files=Array.isArray(data)?data.filter(f=>f.name&&f.name.endsWith('.html')):[];
+  const map=JSON.parse(localStorage.getItem('pmap')||'{}');
+  document.getElementById('cnt').innerText=files.length;
+  const list=document.getElementById('list');list.innerHTML='';
+  files.forEach(f=>{
+    const link='https://'+u+'.github.io/'+r+'/'+f.name;
+    const d=document.createElement('div');d.className='card';
+    const n=document.createElement('div');n.className='cname';n.textContent='📄 '+(map[f.name]||f.name.replace('.html',''));
+    const a=document.createElement('div');a.className='acts';
+    const b1=document.createElement('a');b1.href=link;b1.target='_blank';b1.className='bsm bopen';b1.textContent='▶ เปิดเล่นเต็มจอ';
+    const b2=document.createElement('button');b2.className='bsm bcopy';b2.textContent='🔗 คัดลอกลิงก์';b2.onclick=()=>{navigator.clipboard.writeText(link);alert('คัดลอกแล้ว:\n'+link);};
+    const b3=document.createElement('button');b3.className='bsm bdel';b3.textContent='🗑️ ลบ';b3.onclick=()=>del(f.name,f.sha);
+    a.append(b1,b2,b3);d.append(n,a);list.appendChild(d);
+  });
+}
+async function del(file,sha){
+  if(!confirm('ลบโปรเจกต์นี้?'))return;
+  const u=localStorage.getItem('g_u')||'shopv3906-cloud',r=localStorage.getItem('g_r')||'web-host',t=localStorage.getItem('g_t');
+  await fetch('https://'+host+'/repos/'+u+'/'+r+'/contents/'+file,{method:'DELETE',headers:{Authorization:'token '+t,'Content-Type':'application/json'},body:JSON.stringify({message:'Del',sha})});
+  load();
+}
+</script>
+</body>
+</html>
