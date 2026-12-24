@@ -46,19 +46,17 @@
       background: rgba(99, 102, 241, 0.15);
       border: 1px solid rgba(99, 102, 241, 0.4);
       color: #a5b4fc;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .admin-trigger:hover { background: rgba(99, 102, 241, 0.3); }
     .header { text-align: center; margin-bottom: 16px; }
     .title {
       font-size: 24px;
       font-weight: 800;
       color: var(--gold);
-      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -103,12 +101,10 @@
       font-size: 14px;
       border-radius: 10px;
       cursor: pointer;
-      transition: 0.2s;
     }
     .tab-btn.active {
       background: var(--purple);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
     }
     .input-box, .code-box, .file-drop {
       width: 100%;
@@ -121,10 +117,9 @@
       outline: none;
       margin-bottom: 12px;
     }
-    .input-box:focus, .code-box:focus { border-color: var(--purple); }
     .code-box {
       min-height: 175px;
-      font-family: "Fira Code", monospace;
+      font-family: monospace;
       font-size: 13px;
       resize: vertical;
     }
@@ -150,12 +145,8 @@
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-      transition: transform 0.15s;
     }
-    .btn-deploy:active { transform: scale(0.98); }
-    .btn-deploy:disabled { opacity: 0.6; cursor: wait; }
-
+    .btn-deploy:disabled { opacity: 0.6; }
     .result-card {
       display: none;
       margin-top: 14px;
@@ -166,7 +157,7 @@
     }
     .result-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-top: 8px;
     }
     .result-url {
@@ -179,7 +170,7 @@
       font-size: 12.5px;
     }
     .btn-mini {
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       border: none;
       font-size: 12px;
@@ -191,15 +182,11 @@
     .btn-mini.green { background: #10b981; color: #052e16; }
     .btn-mini.blue { background: #3b82f6; }
     .btn-mini.red { background: #ef4444; }
-
     .section-title {
       margin-top: 20px;
       font-size: 15px;
       font-weight: 700;
       color: #38bdf8;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .project-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
     .project-item {
@@ -212,9 +199,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .project-name { font-weight: 700; font-size: 14px; color: #f8fafc; }
+    .project-name { font-weight: 700; font-size: 14px; }
     .project-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .footer-owner {
       text-align: center;
@@ -222,13 +209,11 @@
       font-size: 12px;
       color: #64748b;
     }
-
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.85);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -252,8 +237,6 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
-
-    /* Isolated Fullscreen Viewer */
     #viewer-frame {
       display: none;
       position: fixed;
@@ -268,7 +251,6 @@
 </head>
 <body>
 
-  <!-- หน้าหลัก DROP HOSTING 2026 -->
   <div class="app-container" id="main-ui">
     <div class="top-bar">
       <button class="admin-trigger" onclick="openAdminGate()">⚙️ ระบบหลังบ้าน</button>
@@ -286,7 +268,6 @@
     </div>
 
     <input type="text" id="proj-name" class="input-box" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
-
     <textarea id="proj-code" class="code-box" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
 
     <label class="file-drop" id="file-drop-zone">
@@ -297,7 +278,6 @@
 
     <button class="btn-deploy" id="deploy-btn" onclick="createAndDeploy()">⚡ สร้างและรันเว็บไซต์ทันที</button>
 
-    <!-- กล่องแสดงลิงก์ย่อหลังกดสร้าง -->
     <div class="result-card" id="result-card">
       <div style="font-size:13px; color:#34d399; font-weight:700;" id="result-status">✅ สร้างลิงก์ย่อพร้อมแชร์แล้ว!</div>
       <div class="result-row">
@@ -313,7 +293,6 @@
     <div class="footer-owner">เจ้าของเว็บ: karn_suchanon</div>
   </div>
 
-  <!-- หน้าต่างรันเว็บแบบแยกเต็มจอ 100% -->
   <iframe id="viewer-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
 
   <!-- Modal ใส่รหัสผ่านหลังบ้าน -->
@@ -329,4 +308,15 @@
     </div>
   </div>
 
-  <!-- Modal ระบบหลังบ้านเต็มรูปแบบ -->
+  <!-- Modal ระบบหลังบ้าน -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ ระบบหลังบ้าน (karn_suchanon)</h3>
+        <button class="btn-mini" onclick="closeModal('admin-modal')">ปิด</button>
+      </div>
+
+      <div id="admin-editor" style="display:none; background:#0b0f1c; padding:12px; border-radius:12px; border:1px solid #3b82f6; margin-bottom:14px;">
+        <h4 style="font-size:14px; color:#60a5fa; margin-bottom:8px;">✏️ แก้ไขโปรเจกต์ & อัปเดตลิงก์ย่อ</h4>
+        <input type="hidden" id="edit-id" />
+        <input type="text" id="edit-name" class="input-box" placeholder="ชื่อโปรเจกต์" />
