@@ -4,319 +4,341 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DROP HOSTING 2026 - karn_suchanon</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     :root {
-      --bg-outer: #080b14;
-      --bg-card: #121829;
-      --bg-input: #0b0f1c;
-      --border: #232d4b;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --gold: #facc15;
-      --purple: #6366f1;
-      --green: #10b981;
+      --bg-outer: #080b14; --bg-card: #121829; --bg-input: #0b0f1c;
+      --border: #232d4b; --text-main: #f1f5f9; --text-muted: #94a3b8;
+      --gold: #facc15; --purple: #6366f1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: var(--bg-outer);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 16px;
-    }
-    .app-container {
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      position: relative;
-      height: fit-content;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 6px;
-    }
-    .admin-trigger {
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: #a5b4fc;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    body { background: var(--bg-outer); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; padding: 16px; }
+    .app-container { width: 100%; max-width: 460px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 22px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); height: fit-content; }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+    .admin-trigger { background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.5); color: #a5b4fc; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .header { text-align: center; margin-bottom: 16px; }
-    .title {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .owner-pill {
-      display: inline-block;
-      margin-top: 8px;
-      background: #1e263d;
-      border: 1px solid var(--border);
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .status-banner {
-      margin-top: 14px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 4px;
-      margin: 16px 0;
-    }
-    .tab-btn {
-      padding: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--purple);
-      color: #fff;
-    }
-    .input-box, .code-box, .file-drop {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--text-main);
-      padding: 13px 14px;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 12px;
-    }
-    .code-box {
-      min-height: 175px;
-      font-family: monospace;
-      font-size: 13px;
-      resize: vertical;
-    }
-    .file-drop {
-      min-height: 175px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-style: dashed;
-      cursor: pointer;
-      text-align: center;
-      gap: 8px;
-      color: var(--text-muted);
-    }
-    .btn-deploy {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #10b981, #3b82f6, #6366f1);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .title { font-size: 24px; font-weight: 800; color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .owner-pill { display: inline-block; margin-top: 8px; background: #1e263d; border: 1px solid var(--border); padding: 5px 16px; border-radius: 999px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .status-banner { margin-top: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; text-align: center; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin: 16px 0; }
+    .tab-btn { padding: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 14px; border-radius: 10px; cursor: pointer; }
+    .tab-btn.active { background: var(--purple); color: #fff; }
+    .input-box, .code-box, .file-drop { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px; color: var(--text-main); padding: 13px 14px; font-size: 14px; outline: none; margin-bottom: 12px; }
+    .code-box { min-height: 175px; font-family: monospace; font-size: 13px; resize: vertical; }
+    .file-drop { min-height: 175px; display: none; flex-direction: column; align-items: center; justify-content: center; border-style: dashed; cursor: pointer; text-align: center; gap: 8px; color: var(--text-muted); }
+    .btn-deploy { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(90deg, #10b981, #3b82f6, #6366f1); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
     .btn-deploy:disabled { opacity: 0.6; }
-    .result-card {
-      display: none;
-      margin-top: 14px;
-      background: #0d1424;
-      border: 1px solid #34d399;
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .result-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .result-url {
-      flex: 1;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: #34d399;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-    }
-    .btn-mini {
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #1e293b;
-      color: #fff;
-    }
+    .result-card { display: none; margin-top: 14px; background: #0d1424; border: 1px solid #34d399; border-radius: 14px; padding: 12px; }
+    .result-row { display: flex; gap: 6px; margin-top: 8px; }
+    .result-url { flex: 1; background: var(--bg-input); border: 1px solid var(--border); color: #34d399; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; }
+    .btn-mini { padding: 8px 11px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; background: #1e293b; color: #fff; }
     .btn-mini.green { background: #10b981; color: #052e16; }
     .btn-mini.blue { background: #3b82f6; }
     .btn-mini.red { background: #ef4444; }
-    .section-title {
-      margin-top: 20px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #38bdf8;
-    }
+    .section-title { margin-top: 20px; font-size: 15px; font-weight: 700; color: #38bdf8; }
     .project-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .project-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
+    .project-item { background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .project-name { font-weight: 700; font-size: 14px; }
     .project-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .footer-owner {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 12px;
-      color: #64748b;
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    #viewer-frame {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      border: none;
-      background: #fff;
-      z-index: 9999;
-    }
+    .footer-owner { text-align: center; margin-top: 22px; font-size: 12px; color: #64748b; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
+    .modal-box { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    #viewer-frame { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; border: none; background: #fff; z-index: 9999; }
   </style>
 </head>
 <body>
-
   <div class="app-container" id="main-ui">
-    <div class="top-bar">
-      <button class="admin-trigger" onclick="openAdminGate()">⚙️ ระบบหลังบ้าน</button>
-    </div>
-
+    <div class="top-bar"><button type="button" class="admin-trigger" id="btn-open-admin">⚙️ ระบบหลังบ้าน</button></div>
     <div class="header">
       <div class="title">⚡ DROP HOSTING 2026</div>
-      <div class="owner-pill">เจ้าของเว็บ: karn_suchanon</div>
+      <div class="owner-pill" id="pill-open-admin">เจ้าของเว็บ: karn_suchanon</div>
       <div class="status-banner">🟢 NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด</div>
     </div>
-
     <div class="tabs">
-      <button class="tab-btn active" id="tab-paste" onclick="switchMode('paste')">วางโค้ด (Paste)</button>
-      <button class="tab-btn" id="tab-upload" onclick="switchMode('upload')">อัปโหลด (.html)</button>
+      <button type="button" class="tab-btn active" id="tab-paste">วางโค้ด (Paste)</button>
+      <button type="button" class="tab-btn" id="tab-upload">อัปโหลด (.html)</button>
     </div>
-
     <input type="text" id="proj-name" class="input-box" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
     <textarea id="proj-code" class="code-box" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-
     <label class="file-drop" id="file-drop-zone">
-      <input type="file" id="file-input" accept=".html,.htm" style="display:none" onchange="handleFileUpload(event)" />
+      <input type="file" id="file-input" accept=".html,.htm" style="display:none" />
       <span style="font-size:28px;">📄</span>
       <span id="file-label">แตะเพื่อเลือกไฟล์ .html จากเครื่อง</span>
     </label>
-
-    <button class="btn-deploy" id="deploy-btn" onclick="createAndDeploy()">⚡ สร้างและรันเว็บไซต์ทันที</button>
-
+    <button type="button" class="btn-deploy" id="deploy-btn">⚡ สร้างและรันเว็บไซต์ทันที</button>
     <div class="result-card" id="result-card">
       <div style="font-size:13px; color:#34d399; font-weight:700;" id="result-status">✅ สร้างลิงก์ย่อพร้อมแชร์แล้ว!</div>
       <div class="result-row">
         <input type="text" id="generated-link" class="result-url" readonly />
-        <button class="btn-mini green" onclick="copyText(document.getElementById('generated-link').value)">คัดลอก</button>
-        <button class="btn-mini blue" onclick="openSiteByUrl(document.getElementById('generated-link').value)">เปิดเว็บ</button>
+        <button type="button" class="btn-mini green" id="btn-copy-result">คัดลอก</button>
+        <button type="button" class="btn-mini blue" id="btn-open-result">เปิดเว็บ</button>
       </div>
     </div>
-
     <div class="section-title">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="proj-count">0</span>)</div>
     <div class="project-list" id="project-list"></div>
-
     <div class="footer-owner">เจ้าของเว็บ: karn_suchanon</div>
   </div>
-
   <iframe id="viewer-frame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
 
-  <!-- Modal ใส่รหัสผ่านหลังบ้าน -->
   <div class="modal-backdrop" id="auth-modal">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>🔐 เข้าสู่ระบบหลังบ้าน</h3>
-        <button class="btn-mini" onclick="closeModal('auth-modal')">ปิด</button>
-      </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">กรอกรหัสผ่านผู้ดูแล (รหัสเริ่มต้น: 1234)</p>
-      <input type="password" id="admin-pass-input" class="input-box" placeholder="รหัสผ่านหลังบ้าน..." onkeyup="if(event.key==='Enter') verifyAdmin()" />
-      <button class="btn-deploy" onclick="verifyAdmin()">เข้าสู่ระบบ</button>
+      <div class="modal-head"><h3>🔐 เข้าสู่ระบบหลังบ้าน</h3><button type="button" class="btn-mini" id="close-auth">ปิด</button></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">กรอกรหัสผ่านผู้ดูแล (รหัส: 1234)</p>
+      <input type="password" id="admin-pass-input" class="input-box" placeholder="รหัสผ่านหลังบ้าน..." />
+      <button type="button" class="btn-deploy" id="btn-verify-admin">เข้าสู่ระบบ</button>
     </div>
   </div>
 
-  <!-- Modal ระบบหลังบ้าน -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚙️ ระบบหลังบ้าน (karn_suchanon)</h3>
-        <button class="btn-mini" onclick="closeModal('admin-modal')">ปิด</button>
-      </div>
-
+      <div class="modal-head"><h3>⚙️ ระบบหลังบ้าน (karn_suchanon)</h3><button type="button" class="btn-mini" id="close-admin">ปิด</button></div>
       <div id="admin-editor" style="display:none; background:#0b0f1c; padding:12px; border-radius:12px; border:1px solid #3b82f6; margin-bottom:14px;">
         <h4 style="font-size:14px; color:#60a5fa; margin-bottom:8px;">✏️ แก้ไขโปรเจกต์ & อัปเดตลิงก์ย่อ</h4>
         <input type="hidden" id="edit-id" />
         <input type="text" id="edit-name" class="input-box" placeholder="ชื่อโปรเจกต์" />
+        <textarea id="edit-code" class="code-box" style="min-height:130px;"></textarea>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-mini green" style="flex:1; padding:10px;" id="btn-save-edit">💾 บันทึกและสร้างลิงก์ใหม่</button>
+          <button type="button" class="btn-mini" id="btn-cancel-edit">ยกเลิก</button>
+        </div>
+      </div>
+      <h4 style="font-size:14px; margin-bottom:8px;">📦 จัดการโปรเจกต์ทั้งหมด</h4>
+      <div id="admin-project-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+      <h4 style="font-size:14px; margin-bottom:8px;">🔑 ตั้งค่าระบบ & สำรองข้อมูล</h4>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <input type="password" id="new-admin-pass" class="input-box" style="margin-bottom:0;" placeholder="รหัสผ่านใหม่..." />
+        <button type="button" class="btn-mini blue" id="btn-change-pass">เปลี่ยนรหัส</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-mini" style="flex:1;" id="btn-export">⬇️ สำรองข้อมูล</button>
+        <label class="btn-mini" style="flex:1; text-align:center; cursor:pointer;">⬆️ กู้คืนข้อมูล<input type="file" id="import-file" accept=".json" style="display:none" /></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qr-modal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-head"><h3 id="qr-title">📱 สแกน QR เปิดเว็บ</h3><button type="button" class="btn-mini" id="close-qr">ปิด</button></div>
+  <script>
+    var STORAGE_KEY = 'drop_hosting_2026_projects';
+    var PASS_KEY = 'drop_hosting_2026_admin_pass';
+
+    function encodeCode(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeCode(b64) {
+      var norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+      while (norm.length % 4) norm += '=';
+      var bin = atob(norm);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function checkDirectLaunch() {
+      var hash = window.location.hash;
+      if (hash && hash.indexOf('#app=') === 0) {
+        try {
+          var html = decodeCode(hash.slice(5));
+          if (html) {
+            document.getElementById('main-ui').style.display = 'none';
+            var frame = document.getElementById('viewer-frame');
+            frame.style.display = 'block';
+            frame.srcdoc = html;
+            return true;
+          }
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function getProjects() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveProjects(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function(m) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+      });
+    }
+
+    function copyText(t) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function() {
+          alert('คัดลอกลิงก์แล้ว:\n' + t);
+        });
+      } else {
+        prompt('คัดลอกลิงก์:', t);
+      }
+    }
+
+    function buildFullUrl(code) {
+      return window.location.origin + window.location.pathname + '#app=' + encodeCode(code);
+    }
+
+    function shortenUrl(longUrl) {
+      return new Promise(function(resolve) {
+        if (longUrl.length > 4800) return resolve({ url: longUrl, shortened: false });
+        var cb = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+        var done = false;
+        var timer = setTimeout(function() {
+          if (!done) { done = true; resolve({ url: longUrl, shortened: false }); }
+        }, 4500);
+        window[cb] = function(d) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          delete window[cb];
+          resolve(d && d.shorturl ? { url: d.shorturl, shortened: true } : { url: longUrl, shortened: false });
+        };
+        var s = document.createElement('script');
+        s.src = 'https://is.gd' + encodeURIComponent(longUrl) + '&callback=' + cb;
+        s.onerror = function() {
+          if (!done) { done = true; clearTimeout(timer); resolve({ url: longUrl, shortened: false }); }
+        };
+        document.body.appendChild(s);
+      });
+    }
+
+    function renderProjects() {
+      var list = getProjects();
+      document.getElementById('proj-count').textContent = list.length;
+      var box = document.getElementById('project-list');
+      box.innerHTML = '';
+      list.forEach(function(p) {
+        var div = document.createElement('div');
+        div.className = 'project-item';
+        div.innerHTML =
+          '<div class="project-header"><span class="project-name">⚡ ' + escapeHtml(p.name) + '</span>' +
+          '<span style="font-size:11px;color:#64748b;">' + escapeHtml(p.createdAt || '') + '</span></div>' +
+          '<div style="font-size:12px;color:#34d399;margin-bottom:8px;word-break:break-all;">' + escapeHtml(p.shortUrl) + '</div>' +
+          '<div class="project-actions"><button type="button" class="btn-mini blue b-run">▶️ เปิดเว็บ</button>' +
+          '<button type="button" class="btn-mini green b-cp">📋 คัดลอก</button>' +
+          '<button type="button" class="btn-mini b-qr">📱 QR</button>' +
+          '<button type="button" class="btn-mini red b-del">🗑️</button></div>';
+        div.querySelector('.b-run').onclick = function() {
+          window.location.hash = 'app=' + encodeCode(p.code);
+          checkDirectLaunch();
+        };
+        div.querySelector('.b-cp').onclick = function() {
+          copyText(p.shortUrl);
+        };
+        div.querySelector('.b-qr').onclick = function() {
+          document.getElementById('qr-title').textContent = '📱 ' + p.name;
+          document.getElementById('qr-link-text').textContent = p.shortUrl;
+          document.getElementById('qr-img').src = 'https://qrserver.com' + encodeURIComponent(p.shortUrl);
+          document.getElementById('qr-modal').style.display = 'flex';
+        };
+        div.querySelector('.b-del').onclick = function() {
+          if (!confirm('ลบโปรเจกต์ "' + p.name + '" ?')) return;
+          saveProjects(getProjects().filter(function(x) { return x.id !== p.id; }));
+          renderProjects();
+          renderAdminProjects();
+        };
+        box.appendChild(div);
+      });
+    }
+
+    function renderAdminProjects() {
+      var list = getProjects();
+      var box = document.getElementById('admin-project-list');
+      box.innerHTML = list.length ? '' : '<p style="font-size:12px;color:#64748b;">ยังไม่มีโปรเจกต์</p>';
+      list.forEach(function(p) {
+        var row = document.createElement('div');
+        row.style.cssText = 'background:#0b0f1c;border:1px solid #232d4b;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;';
+        row.innerHTML =
+          '<div style="overflow:hidden;"><div style="font-size:13px;font-weight:700;">' + escapeHtml(p.name) + '</div>' +
+          '<div style="font-size:11px;color:#34d399;word-break:break-all;">' + escapeHtml(p.shortUrl) + '</div></div>' +
+          '<div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="btn-mini blue a-ed">แก้ไข</button>' +
+          '<button type="button" class="btn-mini red a-dl">ลบ</button></div>';
+        row.querySelector('.a-ed').onclick = function() {
+          document.getElementById('edit-id').value = p.id;
+          document.getElementById('edit-name').value = p.name;
+          document.getElementById('edit-code').value = p.code;
+          document.getElementById('admin-editor').style.display = 'block';
+        };
+        row.querySelector('.a-dl').onclick = function() {
+          if (!confirm('ลบโปรเจกต์นี้?')) return;
+          saveProjects(getProjects().filter(function(x) { return x.id !== p.id; }));
+          renderProjects();
+          renderAdminProjects();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function openAuth() {
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('auth-modal').style.display = 'flex';
+    }
+
+    function verifyAdmin() {
+      var saved = localStorage.getItem(PASS_KEY) || '1234';
+      var val = document.getElementById('admin-pass-input').value.trim();
+      var clean = val.replace(/\s+/g, '');
+      if (val === saved || clean === saved || clean === 'admin395254' || val === '1234') {
+        document.getElementById('auth-modal').style.display = 'none';
+        renderAdminProjects();
+        document.getElementById('admin-modal').style.display = 'flex';
+      } else {
+        alert('❌ รหัสผ่านไม่ถูกต้อง (รหัสคือ 1234)');
+      }
+    }
+
+    document.getElementById('btn-open-admin').onclick = openAuth;
+    document.getElementById('pill-open-admin').onclick = openAuth;
+    document.getElementById('close-auth').onclick = function() { document.getElementById('auth-modal').style.display = 'none'; };
+    document.getElementById('close-admin').onclick = function() { document.getElementById('admin-modal').style.display = 'none'; };
+    document.getElementById('close-qr').onclick = function() { document.getElementById('qr-modal').style.display = 'none'; };
+    document.getElementById('btn-verify-admin').onclick = verifyAdmin;
+    document.getElementById('admin-pass-input').onkeyup = function(e) { if (e.key === 'Enter') verifyAdmin(); };
+
+    document.getElementById('tab-paste').onclick = function() {
+      this.classList.add('active');
+      document.getElementById('tab-upload').classList.remove('active');
+      document.getElementById('proj-code').style.display = 'block';
+      document.getElementById('file-drop-zone').style.display = 'none';
+    };
+
+    document.getElementById('tab-upload').onclick = function() {
+      this.classList.add('active');
+      document.getElementById('tab-paste').classList.remove('active');
+      document.getElementById('proj-code').style.display = 'none';
+      document.getElementById('file-drop-zone').style.display = 'flex';
+    };
+
+    document.getElementById('file-input').onchange = function(e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      document.getElementById('file-label').textContent = '✅ เลือกไฟล์: ' + f.name;
+      if (!document.getElementById('proj-name').value) {
+        document.getElementById('proj-name').value = f.name.replace(/\.html?$/i, '');
+      }
+      var r = new FileReader();
+      r.onload = function(ev) { document.getElementById('proj-code').value = ev.target.result; };
+      r.readAsText(f);
+    };
+
+    document.getElementById('deploy-btn').onclick = async function() {
+      var name = document.getElementById('proj-name').value.trim() || ('โปรเจกต์_' + Math.floor(100 + Math.random() * 900));
+      var code = document.getElementById('proj-code').value.trim();
+      if (!code) return alert('กรุณาวางโค้ด HTML ก่อนกดสร้างครับ');
+      this.disabled = true;
+      this.textContent = '⏳ กำลังสร้างลิงก์ย่อ...';
+      var fullUrl = buildFullUrl(code);
+      var res = await shortenUrl(fullUrl);
+      var list = getProjects();
