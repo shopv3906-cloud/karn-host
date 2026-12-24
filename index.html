@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ระบบฝากเว็บไซต์ส่วนตัว</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
   <style>
+    @import url('https://googleapis.com');
+
     :root {
       --bg-page: #f4f6fb;
       --surface: #ffffff;
@@ -416,14 +414,21 @@
   </style>
 </head>
 <body>
+  <script>
+    (function() {
+      var activeMode = 'paste';
+      var fileContent = '';
 
-  <main class="app-card" id="mainApp">
-    <header class="brand-header">
-      <div class="brand-badge">🚀</div>
-      <h1 class="brand-title">ระบบฝากเว็บไซต์ส่วนตัว</h1>
-      <p class="brand-subtitle">สร้างหน้าเว็บทันที พร้อมย่อลิงก์สั้นอัตโนมัติ</p>
-    </header>
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
 
-    <section class="status-banner">
-      <span class="pulse-dot"></span>
-      <div>
+      // 1. โหลดไลบรารี LZString แบบไดนามิก
+      function loadLZString(callback) {
+        if (window.LZString) return callback();
+        var s = document.createElement('script');
+        s.src = 'https:' + 'https://cloudflare.com';
+        s.onload = callback;
