@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -43,18 +42,10 @@ textarea.form-input{min-height:155px;resize:vertical;line-height:1.5;font-size:1
 </style>
 </head>
 <body>
-
 <div id="viewerScreen" class="hidden"><iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe></div>
-
 <div id="builderScreen" class="main-card">
-  <div class="app-header">
-    <span class="rocket-btn" id="rocketBtn">🚀</span>
-    <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
-  </div>
-  <div class="status-box">
-    <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
-    <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
-  </div>
+  <div class="app-header"><span class="rocket-btn" id="rocketBtn">🚀</span><h1 class="app-title">Drop Hosting ส่วนตัว</h1></div>
+  <div class="status-box"><div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div><div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div></div>
   <div class="tab-bar">
     <button id="tabPaste" class="tab-item active" type="button">วางโค้ด (Paste)</button>
     <button id="tabUpload" class="tab-item" type="button">อัปโหลดไฟล์ (.html)</button>
@@ -62,20 +53,11 @@ textarea.form-input{min-height:155px;resize:vertical;line-height:1.5;font-size:1
   <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
   <div id="panePaste"><textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea></div>
   <div id="paneUpload" class="hidden">
-    <label class="upload-box">
-      <div style="font-size:32px;margin-bottom:6px">📂</div>
-      <div id="uploadStatus" style="font-size:13.5px;font-weight:600;color:#475569">แตะเพื่อเลือกไฟล์ .html</div>
-      <input id="fileInput" type="file" accept=".html,.htm" class="hidden">
-    </label>
+    <label class="upload-box"><div style="font-size:32px;margin-bottom:6px">📂</div><div id="uploadStatus" style="font-size:13.5px;font-weight:600;color:#475569">แตะเพื่อเลือกไฟล์ .html</div><input id="fileInput" type="file" accept=".html,.htm" class="hidden"></label>
   </div>
   <button id="createBtn" type="button" class="btn-create">สร้างและรันเว็บไซต์ทันที</button>
 </div>
-
-<div id="listSection" class="list-section">
-  <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
-  <div id="projectList"></div>
-</div>
-
+<div id="listSection" class="list-section"><div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div><div id="projectList"></div></div>
 <div id="adminModal" class="modal-overlay hidden">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
@@ -109,18 +91,15 @@ textarea.form-input{min-height:155px;resize:vertical;line-height:1.5;font-size:1
     </div>
   </div>
 </div>
-
 <div id="toast" class="toast hidden"></div>
-
 <script>
-var SK='dh_p_v5',PK='dh_a_v5',tab='paste',upCode='',isView=false,tTimer=null;
+var SK='dh_p_v6',PK='dh_a_v6',tab='paste',upCode='',isView=false,tTimer=null;
 function enc(s){return window.btoa(unescape(encodeURIComponent(s)))}
 function dec(s){return decodeURIComponent(escape(window.atob(s)))}
 function toast(m){var e=document.getElementById('toast');if(!e)return;e.textContent=m;e.classList.remove('hidden');clearTimeout(tTimer);tTimer=setTimeout(function(){e.classList.add('hidden')},3000)}
 function getList(){try{var r=localStorage.getItem(SK);if(!r)return new Array();var d=JSON.parse(r);return Array.isArray(d)?d:new Array()}catch(e){return new Array()}}
 function setList(l){localStorage.setItem(SK,JSON.stringify(l))}
 function getUrl(p){return window.location.origin+window.location.pathname+'#view='+enc(p.code)+'&n='+encodeURIComponent(p.name)}
-
 function checkView(){
   var h=window.location.hash||'';
   if(h.indexOf('#view=')===0){
@@ -142,7 +121,6 @@ function checkView(){
   }
   return false;
 }
-
 function render(){
   var list=getList();
   document.getElementById('projectCount').textContent=list.length;
@@ -150,3 +128,61 @@ function render(){
   if(list.length===0){
     var em=document.createElement('div');
     em.style.cssText='background:#fff;border-radius:16px;padding:20px;text-align:center;color:#94a3b8;font-size:13.5px;border:1px solid #eef2f6';
+    em.textContent='ยังไม่มีเว็บไซต์ที่สร้างไว้';box.appendChild(em);return;
+  }
+  list.forEach(function(item){
+    var card=document.createElement('div');card.className='project-card';
+    var info=document.createElement('div');info.className='project-info';
+    var ic=document.createElement('span');ic.style.fontSize='18px';ic.textContent='🌐';
+    var nm=document.createElement('span');nm.className='project-name';nm.textContent=item.name;
+    info.appendChild(ic);info.appendChild(nm);
+    var btns=document.createElement('div');btns.className='action-btns';
+    var b1=document.createElement('button');b1.type='button';b1.className='btn-pill btn-open';b1.textContent='เปิดดู';
+    b1.onclick=function(){window.open(getUrl(item),'_blank')};
+    var b2=document.createElement('button');b2.type='button';b2.className='btn-pill btn-share';b2.textContent='คัดลอกส่งเพื่อน';
+    b2.onclick=async function(){
+      var full=getUrl(item),orig=b2.textContent;b2.textContent='กำลังย่อ...';b2.disabled=true;
+      var link=full;
+      try{
+        var api='https://'+'is.gd/create.php?format=json&url='+encodeURIComponent(full);
+        var r=await fetch(api);
+        if(r.ok){var j=await r.json();if(j&&j.shorturl)link=j.shorturl}
+      }catch(e){}
+      try{await navigator.clipboard.writeText(link)}catch(e){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t)}
+      b2.textContent=orig;b2.disabled=false;
+      toast(link.indexOf('is.gd')!==-1?'📋 คัดลอกลิงก์สั้นแล้ว: '+link:'📋 คัดลอกลิงก์ส่งเพื่อนแล้ว!');
+    };
+    var b3=document.createElement('button');b3.type='button';b3.className='btn-pill btn-delete';b3.textContent='ลบ';
+    b3.onclick=function(){setList(getList().filter(function(p){return p.id!==item.id}));render();toast('🗑️ ลบเว็บไซต์แล้ว')};
+    btns.appendChild(b1);btns.appendChild(b2);btns.appendChild(b3);
+    card.appendChild(info);card.appendChild(btns);box.appendChild(card);
+  });
+}
+if(!checkView()){
+  document.getElementById('tabPaste').onclick=function(){tab='paste';this.classList.add('active');document.getElementById('tabUpload').classList.remove('active');document.getElementById('panePaste').classList.remove('hidden');document.getElementById('paneUpload').classList.add('hidden')};
+  document.getElementById('tabUpload').onclick=function(){tab='upload';this.classList.add('active');document.getElementById('tabPaste').classList.remove('active');document.getElementById('paneUpload').classList.remove('hidden');document.getElementById('panePaste').classList.add('hidden')};
+  document.getElementById('fileInput').onchange=function(e){var f=e.target.files.item(0);if(!f)return;document.getElementById('uploadStatus').textContent='✅ เลือกไฟล์: '+f.name;var ni=document.getElementById('projectName');if(!ni.value.trim())ni.value=f.name.replace(/\.[^/.]+$/,'');var rd=new FileReader();rd.onload=function(ev){upCode=ev.target.result};rd.readAsText(f)};
+  document.getElementById('createBtn').onclick=function(){
+    var list=getList(),name=document.getElementById('projectName').value.trim(),code=tab==='paste'?document.getElementById('projectCode').value:upCode;
+    if(!code||!code.trim())return toast('⚠️ กรุณาวางโค้ดหรือเลือกไฟล์ .html ก่อน');
+    if(!name)name='website-'+(list.length+1);
+    var fl=list.filter(function(x){return x.name!==name});fl.unshift({id:String(Date.now()),name:name,code:code});
+    setList(fl);render();
+    document.getElementById('projectName').value='';document.getElementById('projectCode').value='';upCode='';document.getElementById('uploadStatus').textContent='แตะเพื่อเลือกไฟล์ .html';
+    toast('✅ สร้างเว็บไซต์ "'+name+'" สำเร็จ!');
+  };
+  document.getElementById('rocketBtn').onclick=function(){if(isView)return;document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanelBox').classList.add('hidden');document.getElementById('adminPassInput').value='';document.getElementById('adminModal').classList.remove('hidden')};
+  document.getElementById('closeAdminBtn').onclick=function(){document.getElementById('adminModal').classList.add('hidden')};
+  function refSel(){var l=getList(),s=document.getElementById('adminSelectProject');s.innerHTML='<option value="">-- เลือกโปรเจกต์ --</option>';l.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});document.getElementById('adminEditCode').value=''}
+  document.getElementById('verifyPassBtn').onclick=function(){if(document.getElementById('adminPassInput').value===(localStorage.getItem(PK)||'admin1234')){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanelBox').classList.remove('hidden');refSel()}else toast('❌ รหัสผ่านไม่ถูกต้อง')};
+  document.getElementById('adminSelectProject').onchange=function(){var v=this.value,p=getList().find(function(x){return x.id===v});document.getElementById('adminEditCode').value=p?p.code:''};
+  document.getElementById('saveEditBtn').onclick=function(){var id=document.getElementById('adminSelectProject').value;if(!id)return toast('⚠️ กรุณาเลือกโปรเจกต์ก่อน');var c=document.getElementById('adminEditCode').value;setList(getList().map(function(x){if(x.id===id)x.code=c;return x}));render();toast('✅ บันทึกการแก้ไขโค้ดแล้ว')};
+  document.getElementById('changePassBtn').onclick=function(){var np=document.getElementById('newAdminPass').value.trim();if(np.length<4)return toast('⚠️ รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');localStorage.setItem(PK,np);document.getElementById('newAdminPass').value='';toast('✅ เปลี่ยนรหัสผ่านหลังบ้านแล้ว')};
+  document.getElementById('exportBtn').onclick=function(){var b=new Blob(new Array(localStorage.getItem(SK)||'[]'),{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='drop-hosting-backup.json';a.click()};
+  document.getElementById('importInput').onchange=function(e){var f=e.target.files.item(0);if(!f)return;var r=new FileReader();r.onload=function(ev){try{var p=JSON.parse(ev.target.result);if(Array.isArray(p)){setList(p);render();refSel();toast('✅ กู้คืนข้อมูลสำเร็จ')}}catch(err){toast('❌ ไฟล์ไม่ถูกต้อง')}};r.readAsText(f)};
+  document.getElementById('clearAllBtn').onclick=function(){if(confirm('ยืนยันการลบเว็บไซต์ทั้งหมด?')){localStorage.removeItem(SK);render();refSel();toast('🗑️ ล้างข้อมูลทั้งหมดแล้ว')}};
+  render();
+}
+</script>
+</body>
+</html>
