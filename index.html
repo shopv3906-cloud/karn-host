@@ -1,276 +1,80 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DROP HOSTING 2026 | karn_suchanon</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: radial-gradient(circle at top left, #1e1b4b, #030712 55%); color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; padding: 16px; }
-    .shell { width: 100%; max-width: 460px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 26px; padding: 20px 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); height: fit-content; }
-    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .pill-live { font-size: 11.5px; font-weight: 700; color: #34d399; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); padding: 5px 12px; border-radius: 999px; }
-    .btn-admin { background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.5); color: #e9d5ff; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .hero { text-align: center; margin-bottom: 18px; }
-    .hero h1 { font-size: 25px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .owner { display: inline-block; margin-top: 6px; font-size: 12.5px; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 14px; border-radius: 999px; cursor: pointer; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #020617; border: 1px solid #1e293b; border-radius: 14px; padding: 4px; margin-bottom: 12px; }
-    .tab { padding: 10px; border: none; border-radius: 10px; background: transparent; color: #94a3b8; font-weight: 700; font-size: 13.5px; cursor: pointer; }
-    .tab.active { background: linear-gradient(135deg, #0284c7, #7c3aed); color: #fff; }
-    .inp, .code-area { width: 100%; background: #020617; border: 1px solid #1e293b; border-radius: 14px; color: #fff; padding: 12px 14px; font-size: 14px; outline: none; margin-bottom: 12px; }
-    .code-area { min-height: 165px; font-family: monospace; font-size: 13px; resize: vertical; }
-    .file-zone { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 165px; background: #020617; border: 2px dashed #38bdf8; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 12px; cursor: pointer; }
-    .file-zone.ready { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
-    .btn-pick { margin-top: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
-    .btn-main { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(90deg, #06b6d4, #6366f1, #ec4899); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
-    .btn-main:disabled { opacity: 0.6; }
-    .res-card { display: none; margin-top: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: 14px; padding: 12px; }
-    .res-row { display: flex; gap: 6px; margin-top: 8px; }
-    .res-inp { flex: 1; background: #020617; border: 1px solid #1e293b; color: #34d399; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; }
-    .btn-sm { padding: 8px 11px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: #1e293b; color: #fff; }
-    .btn-sm.green { background: #10b981; color: #022c22; }
-    .btn-sm.blue { background: #0284c7; }
-    .btn-sm.red { background: #e11d48; }
-    .sec-title { margin-top: 20px; font-size: 14.5px; font-weight: 800; color: #38bdf8; }
-    .list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .item { background: #020617; border: 1px solid #1e293b; border-radius: 14px; padding: 12px; }
-    .item-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
-    .item-url { font-size: 12px; color: #34d399; word-break: break-all; margin-bottom: 8px; }
-    .item-acts { display: flex; gap: 6px; flex-wrap: wrap; }
-    .foot { text-align: center; margin-top: 20px; font-size: 12px; color: #64748b; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
-    .m-box { width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; background: #0f172a; border: 1px solid #38bdf8; border-radius: 20px; padding: 18px; }
-    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #1e293b; }
-    #runner { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; border: none; background: #fff; z-index: 9999; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DROP HOSTING 2026 | karn_suchanon</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:radial-gradient(circle at top left,#1e1b4b,#030712 60%);color:#f8fafc;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.box{width:100%;max-width:460px;background:rgba(15,23,42,.9);border:1px solid #38bdf844;border-radius:24px;padding:20px 18px;box-shadow:0 20px 50px #000c;height:fit-content}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.live{font-size:11px;font-weight:700;color:#34d399;background:#10b98122;border:1px solid #10b98155;padding:5px 12px;border-radius:99px}
+.adm{background:#a855f733;border:1px solid #a855f788;color:#e9d5ff;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+.hero{text-align:center;margin-bottom:16px}
+.hero h1{font-size:24px;font-weight:900;background:linear-gradient(90deg,#38bdf8,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.own{display:inline-block;margin-top:6px;font-size:12px;color:#38bdf8;background:#38bdf81a;border:1px solid #38bdf84d;padding:4px 14px;border-radius:99px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#020617;border:1px solid #1e293b;border-radius:14px;padding:4px;margin-bottom:12px}
+.tab{padding:10px;border:none;border-radius:10px;background:0;color:#94a3b8;font-weight:700;font-size:13.5px;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff}
+.inp,.ta{width:100%;background:#020617;border:1px solid #1e293b;border-radius:14px;color:#fff;padding:12px 14px;font-size:14px;outline:0;margin-bottom:12px}
+.ta{min-height:160px;font-family:monospace;font-size:13px;resize:vertical}
+.fz{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:160px;background:#020617;border:2px dashed #38bdf8;border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;cursor:pointer}
+.fz.ok{border-color:#10b981;background:#10b98114}
+.go{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#06b6d4,#6366f1,#ec4899);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.res{display:none;margin-top:14px;background:#10b9811a;border:1px solid #10b981;border-radius:14px;padding:12px}
+.row{display:flex;gap:6px;margin-top:8px}
+.ri{flex:1;background:#020617;border:1px solid #1e293b;color:#34d399;padding:8px 10px;border-radius:8px;font-size:12.5px}
+.sm{padding:8px 11px;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;background:#1e293b;color:#fff}
+.sm.g{background:#10b981;color:#022c22}.sm.b{background:#0284c7}.sm.r{background:#e11d48}
+.st{margin-top:20px;font-size:14.5px;font-weight:800;color:#38bdf8}
+.ls{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.it{background:#020617;border:1px solid #1e293b;border-radius:14px;padding:12px}
+.ih{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:14px}
+.iu{font-size:12px;color:#34d399;word-break:break-all;margin-bottom:8px}
+.ia{display:flex;gap:6px;flex-wrap:wrap}
+.ft{text-align:center;margin-top:20px;font-size:12px;color:#64748b}
+.md{display:none;position:fixed;inset:0;background:#000d;z-index:1000;justify-content:center;align-items:center;padding:16px}
+.mb{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#0f172a;border:1px solid #38bdf8;border-radius:20px;padding:18px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #1e293b}
+#run{display:none;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#fff;z-index:9999}
+</style>
 </head>
 <body>
-  <div class="shell" id="shell">
-    <div class="top-nav">
-      <span class="pill-live">🟢 NO-OVERLAP 100%</span>
-      <button type="button" class="btn-admin" id="btn-adm">⚙️ หลังบ้าน</button>
-    </div>
-    <div class="hero">
-      <h1>DROP HOSTING 2026</h1>
-      <div class="owner" id="pill-adm">เจ้าของเว็บ: karn_suchanon</div>
-    </div>
-    <div class="tabs">
-      <button type="button" class="tab active" id="t-paste">✍️ วางโค้ดสด</button>
-      <button type="button" class="tab" id="t-file">📂 อัปโหลด (.html)</button>
-    </div>
-    <input type="text" id="p-name" class="inp" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" />
-    <textarea id="p-code" class="code-area" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-    <div class="file-zone" id="f-zone">
-      <div style="font-size:32px;" id="f-ico">📄</div>
-      <div style="font-size:14px; font-weight:700; margin-top:6px;" id="f-txt">แตะเพื่อเลือกไฟล์ .html จากเครื่อง</div>
-      <div style="font-size:12px; color:#94a3b8; margin-top:4px;" id="f-sub">อ่านโค้ดจริงจากไฟล์อัตโนมัติ</div>
-      <span class="btn-pick">เลือกไฟล์จากเครื่อง</span>
-      <input type="file" id="f-inp" accept=".html,.htm,text/html" style="display:none;" />
-    </div>
-    <button type="button" class="btn-main" id="btn-go">🚀 สร้างและรับลิงก์ย่อทันที</button>
-    <div class="res-card" id="res-card">
-      <div style="font-size:13px; font-weight:700; color:#34d399;" id="res-msg">✅ สร้างลิงก์ย่อพร้อมแชร์แล้ว!</div>
-      <div class="res-row">
-        <input type="text" id="res-url" class="res-inp" readonly />
-        <button type="button" class="btn-sm green" id="res-cp">คัดลอก</button>
-        <button type="button" class="btn-sm blue" id="res-op">เปิดเว็บ</button>
-      </div>
-    </div>
-    <div class="sec-title">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="p-cnt">0</span>)</div>
-    <div class="list" id="p-list"></div>
-    <div class="foot">DROP HOSTING 2026 • karn_suchanon</div>
-  </div>
+<div class="box" id="ui">
+  <div class="top"><span class="live">🟢 NO-OVERLAP 100%</span><button type="button" class="adm" id="bAdm">⚙️ หลังบ้าน</button></div>
+  <div class="hero"><h1>DROP HOSTING 2026</h1><div class="own" id="pAdm">เจ้าของเว็บ: karn_suchanon</div></div>
+  <div class="tabs"><button type="button" class="tab on" id="tP">✍️ วางโค้ดสด</button><button type="button" class="tab" id="tF">📂 อัปโหลด (.html)</button></div>
+  <input id="nm" class="inp" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)">
+  <textarea id="cd" class="ta" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
+  <div class="fz" id="fz"><div style="font-size:30px" id="fi">📄</div><div style="font-size:14px;font-weight:700;margin-top:6px" id="ft">แตะเพื่อเลือกไฟล์ .html จากเครื่อง</div><div style="font-size:12px;color:#94a3b8;margin-top:4px" id="fs">รองรับไฟล์ .html / .htm</div><input type="file" id="finp" accept=".html,.htm,text/html" hidden></div>
+  <button type="button" class="go" id="bGo">🚀 สร้างและรับลิงก์ย่อทันที</button>
+  <div class="res" id="rc"><div style="font-size:13px;font-weight:700;color:#34d399" id="rm">✅ สร้างลิงก์ย่อพร้อมแชร์แล้ว!</div><div class="row"><input id="ru" class="ri" readonly><button type="button" class="sm g" id="rcp">คัดลอก</button><button type="button" class="sm b" id="rop">เปิดเว็บ</button></div></div>
+  <div class="st">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="cnt">0</span>)</div>
+  <div class="ls" id="pls"></div>
+  <div class="ft">DROP HOSTING 2026 • karn_suchanon</div>
+</div>
+<iframe id="run" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
 
-  <iframe id="runner" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
+<div class="md" id="mL"><div class="mb"><div class="mh"><h3>🔐 เข้าสู่ระบบหลังบ้าน</h3><button type="button" class="sm" id="xL">ปิด</button></div><p style="font-size:13px;color:#94a3b8;margin-bottom:10px">กรอกรหัสผ่านผู้ดูแล (รหัส: 1234)</p><input type="password" id="pw" class="inp" placeholder="รหัสผ่านหลังบ้าน..."><button type="button" class="go" id="bLog">เข้าสู่ระบบ</button></div></div>
 
-  <div class="modal" id="m-login">
-    <div class="m-box">
-      <div class="m-head"><h3>🔐 เข้าสู่ระบบหลังบ้าน</h3><button type="button" class="btn-sm" id="x-login">ปิด</button></div>
-      <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">กรอกรหัสผ่านผู้ดูแล (รหัส: 1234)</p>
-      <input type="password" id="adm-pw" class="inp" placeholder="รหัสผ่านหลังบ้าน..." />
-      <button type="button" class="btn-main" id="btn-login">เข้าสู่ระบบ</button>
-    </div>
-  </div>
+<div class="md" id="mA"><div class="mb"><div class="mh"><h3>⚙️ ระบบหลังบ้าน (karn_suchanon)</h3><button type="button" class="sm" id="xA">ปิด</button></div>
+<div id="edB" style="display:none;background:#020617;padding:12px;border-radius:12px;border:1px solid #38bdf8;margin-bottom:14px">
+<div style="font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:8px">✏️ แก้ไขโค้ด & อัปเดตลิงก์ย่อ</div>
+<input type="hidden" id="edI"><input id="edN" class="inp" placeholder="ชื่อโปรเจกต์"><textarea id="edC" class="ta" style="min-height:120px"></textarea>
+<div style="display:flex;gap:8px"><button type="button" class="sm g" style="flex:1;padding:10px" id="edS">💾 บันทึกและสร้างลิงก์ใหม่</button><button type="button" class="sm" id="edX">ยกเลิก</button></div></div>
+<div style="font-size:13px;font-weight:700;margin-bottom:8px">📦 จัดการโปรเจกต์ทั้งหมด</div><div id="als" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+<div style="border-top:1px solid #1e293b;padding-top:12px"><div style="font-size:13px;font-weight:700;margin-bottom:8px">🔑 ตั้งรหัสผ่าน & สำรองข้อมูล</div>
+<div style="display:flex;gap:6px;margin-bottom:10px"><input id="npw" class="inp" style="margin:0" placeholder="ตั้งรหัสผ่านใหม่..."><button type="button" class="sm b" id="spw">บันทึก</button></div>
+<div style="display:flex;gap:6px"><button type="button" class="sm" style="flex:1" id="exp">⬇️ สำรองข้อมูล</button><button type="button" class="sm" style="flex:1" id="imp">⬆️ กู้คืนข้อมูล</button><input type="file" id="iinp" accept=".json" hidden></div></div></div></div>
 
-  <div class="modal" id="m-admin">
-    <div class="m-box">
-      <div class="m-head"><h3>⚙️ ระบบหลังบ้าน (karn_suchanon)</h3><button type="button" class="btn-sm" id="x-admin">ปิด</button></div>
-      <div id="ed-box" style="display:none; background:#020617; padding:12px; border-radius:12px; border:1px solid #38bdf8; margin-bottom:14px;">
-        <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px;">✏️ แก้ไขโค้ด & อัปเดตลิงก์ย่อ</div>
-        <input type="hidden" id="ed-id" />
-        <input type="text" id="ed-name" class="inp" placeholder="ชื่อโปรเจกต์" />
-        <textarea id="ed-code" class="code-area" style="min-height:130px;"></textarea>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-sm green" style="flex:1; padding:10px;" id="ed-save">💾 บันทึกและสร้างลิงก์ใหม่</button>
-          <button type="button" class="btn-sm" id="ed-cancel">ยกเลิก</button>
-        </div>
-      </div>
-      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">📦 จัดการโปรเจกต์ทั้งหมด</div>
-      <div id="adm-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
-      <div style="border-top:1px solid #1e293b; padding-top:12px;">
-        <div style="font-size:13px; font-weight:700; margin-bottom:8px;">🔑 ตั้งรหัสผ่าน & สำรองข้อมูล</div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input type="text" id="new-pw" class="inp" style="margin:0;" placeholder="ตั้งรหัสผ่านใหม่..." />
-          <button type="button" class="btn-sm blue" id="save-pw">บันทึก</button>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-sm" style="flex:1;" id="btn-exp">⬇️ สำรองข้อมูล</button>
-          <button type="button" class="btn-sm" style="flex:1;" id="btn-imp">⬆️ กู้คืนข้อมูล</button>
-          <input type="file" id="imp-inp" accept=".json" style="display:none;" />
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-    var DB = 'dh2026_v3_db', PW = 'dh2026_v3_pw';
-    function enc(s) {
-      var b = new TextEncoder().encode(s), o = '';
-      for (var i = 0; i < b.length; i++) o += String.fromCharCode(b[i]);
-      return btoa(o).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-    function dec(s) {
-      var n = s.replace(/-/g, '+').replace(/_/g, '/');
-      while (n.length % 4) n += '=';
-      var bin = atob(n), b = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(b);
-    }
-    function checkRun() {
-      var h = location.hash;
-      if (h && h.indexOf('#app=') === 0) {
-        try {
-          var html = dec(h.slice(5));
-          if (html) {
-            document.getElementById('shell').style.display = 'none';
-            var r = document.getElementById('runner');
-            r.style.display = 'block'; r.srcdoc = html;
-            return true;
-          }
-        } catch (e) {}
-      }
-      return false;
-    }
-    function getDB() { try { return JSON.parse(localStorage.getItem(DB)) || []; } catch (e) { return []; } }
-    function setDB(a) { localStorage.setItem(DB, JSON.stringify(a)); }
-    function esc(s) { return String(s).replace(/[&<>"']/g, function(m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
-    function cp(t) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(function() { alert('คัดลอกลิงก์แล้ว:\n' + t); });
-      } else { prompt('คัดลอกลิงก์:', t); }
-    }
-    function fullUrl(c) { return location.origin + location.pathname + '#app=' + enc(c); }
-    function shortUrl(u) {
-      return new Promise(function(resolve) {
-        if (u.length > 4800) return resolve({ url: u, ok: false });
-        var cb = 'cb' + Date.now() + Math.floor(Math.random() * 999), done = false;
-        var t = setTimeout(function() { if (!done) { done = true; resolve({ url: u, ok: false }); } }, 4500);
-        window[cb] = function(d) {
-          if (done) return; done = true; clearTimeout(t); delete window[cb];
-          resolve(d && d.shorturl ? { url: d.shorturl, ok: true } : { url: u, ok: false });
-        };
-        var sc = document.createElement('script');
-        sc.src = 'https://is.gd' + encodeURIComponent(u) + '&callback=' + cb;
-        sc.onerror = function() { if (!done) { done = true; clearTimeout(t); resolve({ url: u, ok: false }); } };
-        document.body.appendChild(sc);
-      });
-    }
-    function render() {
-      var list = getDB();
-      document.getElementById('p-cnt').textContent = list.length;
-      var box = document.getElementById('p-list'); box.innerHTML = '';
-      list.forEach(function(p) {
-        var el = document.createElement('div'); el.className = 'item';
-        el.innerHTML = '<div class="item-head"><span>⚡ ' + esc(p.name) + '</span><span style="font-size:11px;color:#64748b;">' + esc(p.t || '') + '</span></div>' +
-          '<div class="item-url">' + esc(p.short) + '</div>' +
-          '<div class="item-acts"><button class="btn-sm blue go">▶️ เปิดเว็บ</button><button class="btn-sm green cp">📋 คัดลอก</button><button class="btn-sm red dl">🗑️</button></div>';
-        el.querySelector('.go').onclick = function() { location.hash = 'app=' + enc(p.code); checkRun(); };
-        el.querySelector('.cp').onclick = function() { cp(p.short); };
-        el.querySelector('.dl').onclick = function() {
-          if (!confirm('ลบโปรเจกต์ "' + p.name + '" ?')) return;
-          setDB(getDB().filter(function(x) { return x.id !== p.id; })); render(); renderAdm();
-        };
-        box.appendChild(el);
-      });
-    }
-    function renderAdm() {
-      var list = getDB(), box = document.getElementById('adm-list');
-      box.innerHTML = list.length ? '' : '<p style="font-size:12px;color:#64748b;">ยังไม่มีโปรเจกต์</p>';
-      list.forEach(function(p) {
-        var row = document.createElement('div');
-        row.style.cssText = 'background:#020617;border:1px solid #1e293b;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;';
-        row.innerHTML = '<div style="overflow:hidden;"><div style="font-size:13px;font-weight:700;">' + esc(p.name) + '</div><div style="font-size:11px;color:#34d399;word-break:break-all;">' + esc(p.short) + '</div></div>' +
-          '<div style="display:flex;gap:5px;flex-shrink:0;"><button class="btn-sm blue ed">แก้ไข</button><button class="btn-sm red dl">ลบ</button></div>';
-        row.querySelector('.ed').onclick = function() {
-          document.getElementById('ed-id').value = p.id; document.getElementById('ed-name').value = p.name;
-          document.getElementById('ed-code').value = p.code; document.getElementById('ed-box').style.display = 'block';
-        };
-        row.querySelector('.dl').onclick = function() {
-          if (!confirm('ลบโปรเจกต์นี้?')) return;
-          setDB(getDB().filter(function(x) { return x.id !== p.id; })); render(); renderAdm();
-        };
-        box.appendChild(row);
-      });
-    }
-    document.getElementById('t-paste').onclick = function() {
-      this.classList.add('active'); document.getElementById('t-file').classList.remove('active');
-      document.getElementById('p-code').style.display = 'block'; document.getElementById('f-zone').style.display = 'none';
-    };
-    document.getElementById('t-file').onclick = function() {
-      this.classList.add('active'); document.getElementById('t-paste').classList.remove('active');
-      document.getElementById('p-code').style.display = 'none'; document.getElementById('f-zone').style.display = 'flex';
-    };
-    document.getElementById('f-zone').onclick = function() { document.getElementById('f-inp').click(); };
-    document.getElementById('f-inp').onchange = function(e) {
-      var f = e.target.files[0]; if (!f) return;
-      var r = new FileReader();
-      r.onload = function(ev) {
-        var txt = ev.target.result; document.getElementById('p-code').value = txt;
-        if (!document.getElementById('p-name').value.trim()) document.getElementById('p-name').value = f.name.replace(/\.html?$/i, '');
-        document.getElementById('f-zone').classList.add('ready'); document.getElementById('f-ico').textContent = '✅';
-        document.getElementById('f-txt').textContent = 'อัปโหลดแล้ว: ' + f.name;
-        document.getElementById('f-sub').textContent = 'อ่านโค้ดจริง ' + txt.length + ' ตัวอักษร พร้อมกดสร้าง';
-      };
-      r.readAsText(f);
-    };
-    document.getElementById('btn-go').onclick = async function() {
-      var name = document.getElementById('p-name').value.trim() || ('เว็บ_' + Math.floor(100 + Math.random() * 900));
-      var code = document.getElementById('p-code').value.trim();
-      if (!code) return alert('กรุณาวางโค้ด หรือเลือกไฟล์ .html ก่อนครับ');
-      this.disabled = true; this.textContent = '⏳ กำลังสร้างลิงก์ย่อ...';
-      var res = await shortUrl(fullUrl(code));
-      var list = getDB();
-      list.unshift({ id: Date.now().toString(), name: name, code: code, short: res.url, t: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) });
-      setDB(list);
-      document.getElementById('res-card').style.display = 'block';
-      document.getElementById('res-msg').textContent = res.ok ? '✅ สร้างลิงก์ย่อสำเร็จ!' : '✅ สร้างลิงก์สำเร็จ (โค้ดยาวใช้ลิงก์เต็ม)';
-      document.getElementById('res-url').value = res.url;
-      this.disabled = false; this.textContent = '🚀 สร้างและรับลิงก์ย่อทันที'; render();
-    };
-    document.getElementById('res-cp').onclick = function() { cp(document.getElementById('res-url').value); };
-    document.getElementById('res-op').onclick = function() {
-      var u = document.getElementById('res-url').value;
-      if (u.indexOf('#app=') !== -1) { location.hash = u.split('#')[1]; checkRun(); } else { window.open(u, '_blank'); }
-    };
-    function openLog() { document.getElementById('adm-pw').value = ''; document.getElementById('m-login').style.display = 'flex'; }
-    function doLog() {
-      var saved = localStorage.getItem(PW) || '1234', v = document.getElementById('adm-pw').value.trim(), c = v.replace(/\s+/g, '');
-      if (v === saved || c === saved || c === 'admin395254' || v === '1234') {
-        document.getElementById('m-login').style.display = 'none'; renderAdm(); document.getElementById('m-admin').style.display = 'flex';
-      } else { alert('❌ รหัสผ่านไม่ถูกต้อง (รหัสคือ 1234)'); }
-    }
-    document.getElementById('btn-adm').onclick = openLog; document.getElementById('pill-adm').onclick = openLog;
-    document.getElementById('x-login').onclick = function() { document.getElementById('m-login').style.display = 'none'; };
-    document.getElementById('x-admin').onclick = function() { document.getElementById('m-admin').style.display = 'none'; };
-    document.getElementById('btn-login').onclick = doLog;
-    document.getElementById('adm-pw').onkeyup = function(e) { if (e.key === 'Enter') doLog(); };
-    document.getElementById('ed-save').onclick = async function() {
-      var id = document.getElementById('ed-id').value, n = document.getElementById('ed-name').value.trim(), c = document.getElementById('ed-code').value.trim();
-      if (!c) return alert('โค้ดห้ามว่าง');
-      var res = await shortUrl(fullUrl(c));
-      setDB(getDB().map(function(x) { return x.id === id ? { id: x.id, name: n || x.name, code: c, short: res.url, t: 'แก้ไขแล้ว' } : x; }));
-      document.getElementById('ed-box').style.display = 'none'; render(); renderAdm(); alert('✅ อัปเดตและสร้างลิงก์ใหม่แล้ว!');
-    };
-    document.getElementById('ed-cancel').onclick = function() { document.getElementById('ed-box').style.display = 'none'; };
-    document.getElementById('save-pw').onclick = function() {
-      var np = document.getElementById('new-pw').value.trim();
-      if (!np) return alert('กรุณากรอกรหัสใหม่');
+<script>
+const DB='dh26_db',PW='dh26_pw',$=i=>document.getElementById(i);
+const enc=s=>btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{let n=s.replace(/-/g,'+').replace(/_/g,'/');while(n.length%4)n+='=';const b=atob(n);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
+const get=()=>JSON.parse(localStorage.getItem(DB)||'[]'),set=a=>localStorage.setItem(DB,JSON.stringify(a));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cp=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('คัดลอกแล้ว:\n'+t)):prompt('คัดลอก:',t);
+const furl=c=>location.origin+location.pathname+'#app='+enc(c);
+function run(){if(location.hash.startsWith('#app=')){try{const h=dec(location.hash.slice(5));if(h){$('ui').style.display='none';$('run').style.display='block';$('run').srcdoc=h;return 1}}catch(e){}}return 0}
+function surl(u){return new Promise(r=>{if(u.length>4800)return r({u,ok:0});const cb='c'+Date.now()+Math.floor(Math.random()*99);let d=0;const t=setTimeout(()=>{if(!d){d=1;r({u,ok:0})}},4500);window[cb]=x=>{if(d)return;d=1;clearTimeout(t);delete window[cb];r(x&&x.shorturl?{u:x.shorturl,ok:1}:{u,ok:0})};const s=document.createElement('script');s.src=['https:','','is.gd','create.php?format=json&url='].join('/')+encodeURIComponent(u)+'&callback='+cb;s.onerror=()=>{if(!d){d=1;clearTimeout(t);r({u,ok:0})}};document.body.appendChild(s)})}
+function draw(){const a=get();$('cnt').textContent=a.length;$('pls').innerHTML='';a.forEach(p=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="ih"><span>⚡ ${esc(p.n)}</span><span style="font-size:11px;color:#64748b">${esc(p.t||'')}</span></div><div class="iu">${esc(p.s)}</div><div class="ia"><button class="sm b g">▶️ เปิดเว็บ</button><button class="sm g c">📋 คัดลอก</button><button class="sm r x">🗑️</button></div>`;d.querySelector('.g').onclick=()=>{location.hash='app='+enc(p.c);run()};d.querySelector('.c').onclick=()=>cp(p.s);d.querySelector('.x').onclick=()=>{if(confirm('ลบโปรเจกต์?')){set(get().filter(i=>i.id!==p.id));draw();drawA()}};$('pls').appendChild(d)})}
