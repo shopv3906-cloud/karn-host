@@ -1,1059 +1,216 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Drop Hosting ส่วนตัว</title>
-  <script src="https://cloudflare.com"></script>
-  <style>
-    @import url('https://googleapis.com');
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f9;
-      color: #1e293b;
-      min-height: 100vh;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hidden { display: none !important; }
-
-    /* การ์ดหลักตรงกลาง */
-    .main-card {
-      width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      border: 1px solid #eef2f6;
-      margin-top: 6px;
-    }
-
-    /* หัวข้อด้านบน */
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .rocket-btn {
-      font-size: 24px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s;
-    }
-    .rocket-btn:active { transform: scale(0.9); }
-
-    .app-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: #0f172a;
-      letter-spacing: -0.3px;
-    }
-
-    /* กล่องสถานะสีเขียว */
-    .status-box {
-      background-color: #e8f8f0;
-      border: 1px solid #c6f0da;
-      color: #0d7a43;
-      border-radius: 16px;
-      padding: 12px 14px;
-      text-align: center;
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin-bottom: 20px;
-    }
-
-    .status-title {
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* แท็บสลับโหมด */
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1.5px solid #e2e8f0;
-      margin-bottom: 18px;
-    }
-
-    .tab-item {
-      background: none;
-      border: none;
-      padding: 10px 4px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #64748b;
-      cursor: pointer;
-      position: relative;
-      transition: color 0.2s;
-    }
-
-    .tab-item.active {
-      color: #1a56db;
-    }
-
-    .tab-item.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1.5px;
-      height: 3px;
-      background-color: #1a56db;
-      border-radius: 3px 3px 0 0;
-    }
-
-    /* ช่องกรอกข้อมูล */
-    .form-input {
-      width: 100%;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 13px 15px;
-      font-size: 14.5px;
-      color: #1e293b;
-      background: #ffffff;
-      outline: none;
-      margin-bottom: 14px;
-      transition: border-color 0.2s;
-    }
-
-    .form-input::placeholder { color: #94a3b8; }
-    .form-input:focus { border-color: #1a56db; }
-
-    textarea.form-input {
-      min-height: 155px;
-      resize: vertical;
-      line-height: 1.5;
-      font-size: 13.5px;
-    }
-
-    /* กล่องอัปโหลดไฟล์ */
-    .upload-box {
-      border: 2px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 34px 16px;
-      text-align: center;
-      background-color: #f8fafc;
-      cursor: pointer;
-      margin-bottom: 14px;
-      display: block;
-      transition: all 0.2s;
-    }
-    .upload-box:hover {
-      border-color: #1a56db;
-      background-color: #eff6ff;
-    }
-
-    /* ปุ่มสร้างและรันเว็บไซต์ทันที */
-    .btn-create {
-      width: 100%;
-      background-color: #1557c0;
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 15.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(21, 87, 192, 0.22);
-      transition: background 0.15s, transform 0.1s;
-    }
-    .btn-create:hover { background-color: #1248a0; }
-    .btn-create:active { transform: scale(0.99); }
-
-    /* ส่วนรายการเว็บไซต์ที่สร้างไว้ */
-    .list-section {
-      width: 100%;
-      max-width: 430px;
-      margin-top: 22px;
-      padding-bottom: 30px;
-    }
-
-    .list-header {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 12px;
-      padding-left: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-      border: 1px solid #eef2f6;
-    }
-
-    .project-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .project-name {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #1e293b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .action-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-pill {
-      border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    .btn-pill:active { opacity: 0.8; }
-
-    .btn-open { background-color: #f1f5f9; color: #334155; }
-    .btn-share { background-color: #16a34a; color: #ffffff; }
-    .btn-delete { background-color: #ef4444; color: #ffffff; }
-    .btn-edit { background-color: #f59e0b; color: #ffffff; }
-
-    /* โหมดแสดงเว็บเต็มหน้าจอ (ไม่โชว์หลังบ้านเด็ดขาด) */
-    #viewerScreen {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 9999;
-    }
-    #viewerFrame {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* Modal หลังบ้าน */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(2px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 5000;
-    }
-    .modal-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .admin-section {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    /* แถบแจ้งเตือนด้านล่าง (Toast) */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      z-index: 10000;
-      white-space: nowrap;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Drop Hosting ส่วนตัว</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f6f9;color:#1e293b;min-height:100vh;padding:16px;display:flex;flex-direction:column;align-items:center}
+.hidden{display:none!important}
+.main-card{width:100%;max-width:430px;background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 4px 24px rgba(0,0,0,.04);border:1px solid #eef2f6;margin-top:6px}
+.app-header{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+.rocket-btn{font-size:26px;cursor:pointer;user-select:none}
+.app-title{font-size:21px;font-weight:700;color:#0f172a}
+.status-box{background:#e8f8f0;border:1px solid #c6f0da;color:#0d7a43;border-radius:16px;padding:12px 14px;text-align:center;font-size:13.5px;line-height:1.55;margin-bottom:20px}
+.status-title{font-weight:600}
+.tab-bar{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #e2e8f0;margin-bottom:18px}
+.tab-item{background:none;border:none;padding:10px 4px;font-size:14.5px;font-weight:600;color:#64748b;cursor:pointer;position:relative}
+.tab-item.active{color:#1a56db}
+.tab-item.active::after{content:'';position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:#1a56db;border-radius:3px 3px 0 0}
+.form-input{width:100%;border:1.5px solid #e2e8f0;border-radius:14px;padding:13px 15px;font-size:14.5px;color:#1e293b;background:#fff;outline:none;margin-bottom:14px}
+.form-input:focus{border-color:#1a56db}
+textarea.form-input{min-height:155px;resize:vertical;line-height:1.5;font-size:13.5px}
+.upload-box{border:2px dashed #cbd5e1;border-radius:16px;padding:34px 16px;text-align:center;background:#f8fafc;cursor:pointer;margin-bottom:14px;display:block}
+.btn-create{width:100%;background:#1557c0;color:#fff;border:none;border-radius:14px;padding:14px;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,87,192,.22)}
+.list-section{width:100%;max-width:430px;margin-top:22px;padding-bottom:30px}
+.list-header{font-size:15.5px;font-weight:700;color:#0f172a;margin-bottom:12px;padding-left:4px}
+.project-card{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.03);border:1px solid #eef2f6}
+.project-info{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.project-name{font-size:14.5px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.action-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn-pill{border:none;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-open{background:#f1f5f9;color:#334155}
+.btn-share{background:#16a34a;color:#fff}
+.btn-delete{background:#ef4444;color:#fff}
+#viewerScreen{position:fixed;inset:0;background:#fff;z-index:9999}
+#viewerFrame{width:100%;height:100%;border:none}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5000}
+.modal-box{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.2);max-height:88vh;overflow-y:auto}
+.admin-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:10000;white-space:nowrap}
+</style>
 </head>
 <body>
 
-  <!-- 1. หน้าแสดงผลเว็บไซต์เต็มจอเมื่อเปิดผ่านลิงก์แชร์ (ไม่มีปุ่มหรือเมนูหลังบ้านใดๆ) -->
-  <div id="viewerScreen" class="hidden">
-    <iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
+<div id="viewerScreen" class="hidden"><iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe></div>
+
+<div id="builderScreen" class="main-card">
+  <div class="app-header">
+    <span class="rocket-btn" id="rocketBtn">🚀</span>
+    <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
   </div>
-
-  <!-- 2. หน้าหลักสร้างเว็บไซต์ -->
-  <div id="builderScreen" class="main-card">
-    <div class="app-header">
-      <span class="rocket-btn" onclick="openAdminGate()">🚀</span>
-      <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
-    </div>
-
-    <div class="status-box">
-      <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
-      <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
-    </div>
-
-    <div class="tab-bar">
-      <button id="tabPaste" class="tab-item active" onclick="setTab('paste')">วางโค้ด (Paste)</button>
-      <button id="tabUpload" class="tab-item" onclick="setTab('upload')">อัปโหลดไฟล์ (.html)</button>
-    </div>
-
-    <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
-
-    <div id="panePaste">
-      <textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-    </div>
-
-    <div id="paneUpload" class="hidden">
-      <label class="upload-box">
-        <div style="font-size: 32px; margin-bottom: 6px;">📂</div>
-        <div id="uploadStatus" style="font-size: 13.5px; font-weight: 600; color: #475569;">แตะเพื่อเลือกไฟล์ .html</div>
-        <input type="file" accept=".html,.htm" class="hidden" onchange="onFilePicked(event)">
-      </label>
-    </div>
-
-    <button class="btn-create" onclick="createProject()">สร้างและรันเว็บไซต์ทันที</button>
+  <div class="status-box">
+    <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
+    <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
   </div>
-
-  <!-- 3. รายการเว็บไซต์ที่สร้างไว้ -->
-  <div id="listSection" class="list-section">
-    <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
-    <div id="projectList"></div>
+  <div class="tab-bar">
+    <button id="tabPaste" class="tab-item active" type="button">วางโค้ด (Paste)</button>
+    <button id="tabUpload" class="tab-item" type="button">อัปโหลดไฟล์ (.html)</button>
   </div>
+  <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
+  <div id="panePaste"><textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea></div>
+  <div id="paneUpload" class="hidden">
+    <label class="upload-box">
+      <div style="font-size:32px;margin-bottom:6px">📂</div>
+      <div id="uploadStatus" style="font-size:13.5px;font-weight:600;color:#475569">แตะเพื่อเลือกไฟล์ .html</div>
+      <input id="fileInput" type="file" accept=".html,.htm" class="hidden">
+    </label>
+  </div>
+  <button id="createBtn" type="button" class="btn-create">สร้างและรันเว็บไซต์ทันที</button>
+</div>
 
-  <!-- 4. หน้าต่างหลังบ้าน (เข้าผ่านการกด 🚀 และใส่รหัสผ่านเท่านั้น) -->
-  <div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-        <strong style="font-size:16px; color:#0f172a;">🔐 ระบบหลังบ้าน (Admin)</strong>
-        <button onclick="closeAdmin()" style="background:none; border:none; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
+<div id="listSection" class="list-section">
+  <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
+  <div id="projectList"></div>
+</div>
+
+<div id="adminModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
+      <strong style="font-size:16px;color:#0f172a">🔐 ระบบหลังบ้าน (Admin)</strong>
+      <button id="closeAdminBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b">✕</button>
+    </div>
+    <div id="adminLoginBox">
+      <p style="font-size:13px;color:#64748b;margin-bottom:12px">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
+      <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน">
+      <button id="verifyPassBtn" type="button" class="btn-create">เข้าสู่ระบบหลังบ้าน</button>
+    </div>
+    <div id="adminPanelBox" class="hidden">
+      <div class="admin-section">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">✏️ แก้ไขโค้ดเว็บไซต์ที่มีอยู่</div>
+        <select id="adminSelectProject" class="form-input" style="margin-bottom:8px;padding:10px"><option value="">-- เลือกโปรเจกต์ --</option></select>
+        <textarea id="adminEditCode" class="form-input" style="min-height:100px;margin-bottom:8px" placeholder="โค้ด HTML..."></textarea>
+        <button id="saveEditBtn" type="button" class="btn-pill btn-share" style="width:100%;padding:10px">บันทึกการแก้ไขโค้ด</button>
       </div>
-
-      <!-- ส่วนกรอกรหัสผ่าน -->
-      <div id="adminLoginBox">
-        <p style="font-size:13px; color:#64748b; margin-bottom:12px;">กรุณากรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
-        <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน" onkeydown="if(event.key==='Enter') verifyAdminPass()">
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Drop Hosting ส่วนตัว</title>
-  <script src="https://cloudflare.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f9;
-      color: #1e293b;
-      min-height: 100vh;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hidden { display: none !important; }
-
-    .main-card {
-      width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-      border: 1px solid #eef2f6;
-      margin-top: 6px;
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .rocket-btn {
-      font-size: 24px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s;
-    }
-    .rocket-btn:active { transform: scale(0.9); }
-
-    .app-title {
-      font-size: 21px;
-      font-weight: 700;
-      color: #0f172a;
-      letter-spacing: -0.3px;
-    }
-
-    .status-box {
-      background-color: #e8f8f0;
-      border: 1px solid #c6f0da;
-      color: #0d7a43;
-      border-radius: 16px;
-      padding: 12px 14px;
-      text-align: center;
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin-bottom: 20px;
-    }
-
-    .status-title {
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1.5px solid #e2e8f0;
-      margin-bottom: 18px;
-    }
-
-    .tab-item {
-      background: none;
-      border: none;
-      padding: 10px 4px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #64748b;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .tab-item.active {
-      color: #1a56db;
-    }
-
-    .tab-item.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1.5px;
-      height: 3px;
-      background-color: #1a56db;
-      border-radius: 3px 3px 0 0;
-    }
-
-    .form-input {
-      width: 100%;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 13px 15px;
-      font-size: 14.5px;
-      color: #1e293b;
-      background: #ffffff;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .form-input::placeholder { color: #94a3b8; }
-    .form-input:focus { border-color: #1a56db; }
-
-    textarea.form-input {
-      min-height: 155px;
-      resize: vertical;
-      line-height: 1.5;
-      font-size: 13.5px;
-    }
-
-    .upload-box {
-      border: 2px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 34px 16px;
-      text-align: center;
-      background-color: #f8fafc;
-      cursor: pointer;
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .btn-create {
-      width: 100%;
-      background-color: #1557c0;
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 15.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(21, 87, 192, 0.22);
-    }
-    .btn-create:active { transform: scale(0.99); }
-
-    .list-section {
-      width: 100%;
-      max-width: 430px;
-      margin-top: 22px;
-      padding-bottom: 30px;
-    }
-
-    .list-header {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 12px;
-      padding-left: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .project-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-      border: 1px solid #eef2f6;
-    }
-
-    .project-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .project-name {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #1e293b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .action-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-pill {
-      border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-open { background-color: #f1f5f9; color: #334155; }
-    .btn-share { background-color: #16a34a; color: #ffffff; }
-    .btn-delete { background-color: #ef4444; color: #ffffff; }
-
-    #viewerScreen {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 9999;
-    }
-    #viewerFrame {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 5000;
-    }
-    .modal-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .admin-section {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      z-index: 10000;
-      white-space: nowrap;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. หน้าแสดงผลเว็บไซต์เต็มจอเมื่อเปิดผ่านลิงก์แชร์ -->
-  <div id="viewerScreen" class="hidden">
-    <iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
-  </div>
-
-  <!-- 2. หน้าหลักสร้างเว็บไซต์ -->
-  <div id="builderScreen" class="main-card">
-    <div class="app-header">
-      <span class="rocket-btn" onclick="openAdminGate()">🚀</span>
-      <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
-    </div>
-
-    <div class="status-box">
-      <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
-      <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
-    </div>
-
-    <div class="tab-bar">
-      <button id="tabPaste" class="tab-item active" onclick="setTab('paste')">วางโค้ด (Paste)</button>
-      <button id="tabUpload" class="tab-item" onclick="setTab('upload')">อัปโหลดไฟล์ (.html)</button>
-    </div>
-
-    <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
-
-    <div id="panePaste">
-      <textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-    </div>
-
-    <div id="paneUpload" class="hidden">
-      <label class="upload-box">
-        <div style="font-size: 32px; margin-bottom: 6px;">📂</div>
-        <div id="uploadStatus" style="font-size: 13.5px; font-weight: 600; color: #475569;">แตะเพื่อเลือกไฟล์ .html</div>
-        <input type="file" accept=".html,.htm" class="hidden" onchange="onFilePicked(event)">
-      </label>
-    </div>
-
-    <button class="btn-create" onclick="createProject()">สร้างและรันเว็บไซต์ทันที</button>
-  </div>
-
-  <!-- 3. รายการเว็บไซต์ที่สร้างไว้ -->
-  <div id="listSection" class="list-section">
-    <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
-    <div id="projectList"></div>
-  </div>
-
-  <!-- 4. หน้าต่างหลังบ้าน (เข้าผ่านการแตะ 🚀 และใส่รหัสผ่านเท่านั้น) -->
-  <div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-        <strong style="font-size:16px; color:#0f172a;">🔐 ระบบหลังบ้าน (Admin)</strong>
-        <button onclick="closeAdmin()" style="background:none; border:none; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
-      </div>
-
-      <!-- ส่วนกรอกรหัสผ่าน -->
-      <div id="adminLoginBox">
-        <p style="font-size:13px; color:#64748b; margin-bottom:12px;">กรุณากรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
-        <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน" onkeydown="if(event.key==='Enter') verifyAdminPass()">
-        <button class="btn-create" onclick="verifyAdminPass()">เข้าสู่ระบบหลังบ้าน</button>
-      </div>
-
-      <!-- ส่วนจัดการหลังบ้าน -->
-      <div id="adminPanelBox" class="hidden">
-        <div class="admin-section">
-          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">✏️ แก้ไขโค้ดเว็บไซต์ที่มีอยู่</div>
-          <select id="adminSelectProject" class="form-input" style="margin-bottom:8px; padding:10px;" onchange="loadProjectToEdit()">
-            <option value="">-- เลือกโปรเจกต์ที่ต้องการแก้ไข --</option>
-          </select>
-          <textarea id="adminEditCode" class="form-input" style="min-height:110px; margin-bottom:8px;" placeholder="โค้ด HTML ของโปรเจกต์ที่เลือก..."></textarea>
-          <button class="btn-pill btn-share" style="width:100%; padding:10px;" onclick="saveEditedProject()">บันทึกการแก้ไขโค้ด</button>
-        </div>
-
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Drop Hosting ส่วนตัว</title>
-  <script src="https://cloudflare.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body { background-color: #f4f6f9; color: #1e293b; min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center; }
-    .hidden { display: none !important; }
-    .main-card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 24px; padding: 24px 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.04); border: 1px solid #eef2f6; margin-top: 6px; }
-    .app-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
-    .rocket-btn { font-size: 24px; cursor: pointer; user-select: none; }
-    .app-title { font-size: 21px; font-weight: 700; color: #0f172a; }
-    .status-box { background-color: #e8f8f0; border: 1px solid #c6f0da; color: #0d7a43; border-radius: 16px; padding: 12px 14px; text-align: center; font-size: 13.5px; line-height: 1.55; margin-bottom: 20px; }
-    .status-title { font-weight: 600; }
-    .tab-bar { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 18px; }
-    .tab-item { background: none; border: none; padding: 10px 4px; font-size: 14.5px; font-weight: 600; color: #64748b; cursor: pointer; position: relative; }
-    .tab-item.active { color: #1a56db; }
-    .tab-item.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 3px; background-color: #1a56db; border-radius: 3px 3px 0 0; }
-    .form-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px 15px; font-size: 14.5px; color: #1e293b; background: #ffffff; outline: none; margin-bottom: 14px; }
-    .form-input:focus { border-color: #1a56db; }
-    textarea.form-input { min-height: 155px; resize: vertical; line-height: 1.5; font-size: 13.5px; }
-    .upload-box { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 34px 16px; text-align: center; background-color: #f8fafc; cursor: pointer; margin-bottom: 14px; display: block; }
-    .btn-create { width: 100%; background-color: #1557c0; color: #ffffff; border: none; border-radius: 14px; padding: 14px; font-size: 15.5px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(21,87,192,0.22); }
-    .btn-create:active { transform: scale(0.99); }
-    .list-section { width: 100%; max-width: 430px; margin-top: 22px; padding-bottom: 30px; }
-    .list-header { font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px; padding-left: 4px; }
-    .project-card { background: #ffffff; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #eef2f6; }
-    .project-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .project-name { font-size: 14.5px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .action-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .btn-pill { border: none; border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .btn-open { background-color: #f1f5f9; color: #334155; }
-    .btn-share { background-color: #16a34a; color: #ffffff; }
-    .btn-delete { background-color: #ef4444; color: #ffffff; }
-    #viewerScreen { position: fixed; inset: 0; background: #ffffff; z-index: 9999; }
-    #viewerFrame { width: 100%; height: 100%; border: none; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 5000; }
-    .modal-box { background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 22px; box-shadow: 0 12px 35px rgba(0,0,0,0.2); max-height: 88vh; overflow-y: auto; }
-    .admin-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 500; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 10000; white-space: nowrap; }
-  </style>
-</head>
-<body>
-
-  <div id="viewerScreen" class="hidden">
-    <iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
-  </div>
-
-  <div id="builderScreen" class="main-card">
-    <div class="app-header">
-      <span class="rocket-btn" id="rocketBtn">🚀</span>
-      <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
-    </div>
-
-    <div class="status-box">
-      <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
-      <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
-    </div>
-
-    <div class="tab-bar">
-      <button id="tabPaste" class="tab-item active" type="button">วางโค้ด (Paste)</button>
-      <button id="tabUpload" class="tab-item" type="button">อัปโหลดไฟล์ (.html)</button>
-    </div>
-
-    <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
-
-    <div id="panePaste">
-      <textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-    </div>
-
-    <div id="paneUpload" class="hidden">
-      <label class="upload-box">
-        <div style="font-size: 32px; margin-bottom: 6px;">📂</div>
-        <div id="uploadStatus" style="font-size: 13.5px; font-weight: 600; color: #475569;">แตะเพื่อเลือกไฟล์ .html</div>
-        <input id="fileInput" type="file" accept=".html,.htm" class="hidden">
-      </label>
-    </div>
-
-    <button id="createBtn" type="button" class="btn-create">สร้างและรันเว็บไซต์ทันที</button>
-  </div>
-
-  <div id="listSection" class="list-section">
-    <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
-    <div id="projectList"></div>
-  </div>
-
-  <div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-        <strong style="font-size:16px; color:#0f172a;">🔐 ระบบหลังบ้าน (Admin)</strong>
-        <button id="closeAdminBtn" type="button" style="background:none; border:none; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
-      </div>
-
-      <div id="adminLoginBox">
-        <p style="font-size:13px; color:#64748b; margin-bottom:12px;">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
-        <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน">
-        <button id="verifyPassBtn" type="button" class="btn-create">เข้าสู่ระบบหลังบ้าน</button>
-      </div>
-
-      <div id="adminPanelBox" class="hidden">
-        <div class="admin-section">
-          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">✏️ แก้ไขโค้ดเว็บไซต์ที่มีอยู่</div>
-          <select id="adminSelectProject" class="form-input" style="margin-bottom:8px; padding:10px;">
-            <option value="">-- เลือกโปรเจกต์ --</option>
-          </select>
-          <textarea id="adminEditCode" class="form-input" style="min-height:100px; margin-bottom:8px;" placeholder="โค้ด HTML..."></textarea>
-          <button id="saveEditBtn" type="button" class="btn-pill btn-share" style="width:100%; padding:10px;">บันทึกการแก้ไขโค้ด</button>
-        </div>
-
-        <div class="admin-section">
-          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔑 เปลี่ยนรหัสผ่านหลังบ้าน</div>
-          <div style="display:flex; gap:6px;">
-            <input id="newAdminPass" type="text" class="form-input" style="margin-bottom:0; padding:9px 12px; font-size:13px;" placeholder="ตั้งรหัสใหม่">
-            <button id="changePassBtn" type="button" class="btn-pill btn-create" style="width:auto; padding:0 14px; font-size:13px;">บันทึก</button>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button id="exportBtn" type="button" class="btn-pill btn-open" style="padding:11px; text-align:center;">📤 ส่งออกข้อมูลสำรอง (Backup)</button>
-          <label class="btn-pill btn-open" style="padding:11px; text-align:center; cursor:pointer;">
-            📥 นำเข้าข้อมูล (Restore)
-            <input id="importInput" type="file" accept=".json" class="hidden">
-          </label>
-          <button id="clearAllBtn" type="button" class="btn-pill btn-delete" style="padding:11px; text-align:center;">🗑️ ล้างข้อมูลทั้งหมด</button>
+      <div class="admin-section">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">🔑 เปลี่ยนรหัสผ่านหลังบ้าน</div>
+        <div style="display:flex;gap:6px">
+          <input id="newAdminPass" type="text" class="form-input" style="margin-bottom:0;padding:9px 12px;font-size:13px" placeholder="ตั้งรหัสใหม่">
+          <button id="changePassBtn" type="button" class="btn-pill btn-create" style="width:auto;padding:0 14px;font-size:13px">บันทึก</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <script>
-    const STORAGE_KEY = 'drop_hosting_projects_v1';
-    const PASS_KEY = 'drop_hosting_admin_pass_v1';
-    let activeTab = 'paste';
-    let uploadedCode = '';
-    let isViewerMode = false;
-    let toastTimer = null;
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() {
-        el.classList.add('hidden');
-      }, 3000);
-    }
-
-    function checkViewerMode() {
-      const hash = window.location.hash;
-      const params = new URLSearchParams(window.location.search);
-      let compressed = null;
-      let title = 'เว็บไซต์';
-
-      if (hash && hash.indexOf('#c=') === 0) {
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Drop Hosting ส่วนตัว</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f4f6f9; color: #1e293b; min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center; }
-    .hidden { display: none !important; }
-    .main-card { width: 100%; max-width: 430px; background: #ffffff; border-radius: 24px; padding: 24px 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.04); border: 1px solid #eef2f6; margin-top: 6px; }
-    .app-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
-    .rocket-btn { font-size: 26px; cursor: pointer; user-select: none; }
-    .app-title { font-size: 21px; font-weight: 700; color: #0f172a; }
-    .status-box { background-color: #e8f8f0; border: 1px solid #c6f0da; color: #0d7a43; border-radius: 16px; padding: 12px 14px; text-align: center; font-size: 13.5px; line-height: 1.55; margin-bottom: 20px; }
-    .status-title { font-weight: 600; }
-    .tab-bar { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 18px; }
-    .tab-item { background: none; border: none; padding: 10px 4px; font-size: 14.5px; font-weight: 600; color: #64748b; cursor: pointer; position: relative; }
-    .tab-item.active { color: #1a56db; }
-    .tab-item.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 3px; background-color: #1a56db; border-radius: 3px 3px 0 0; }
-    .form-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px 15px; font-size: 14.5px; color: #1e293b; background: #ffffff; outline: none; margin-bottom: 14px; }
-    .form-input:focus { border-color: #1a56db; }
-    textarea.form-input { min-height: 155px; resize: vertical; line-height: 1.5; font-size: 13.5px; }
-    .upload-box { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 34px 16px; text-align: center; background-color: #f8fafc; cursor: pointer; margin-bottom: 14px; display: block; }
-    .btn-create { width: 100%; background-color: #1557c0; color: #ffffff; border: none; border-radius: 14px; padding: 14px; font-size: 15.5px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(21,87,192,0.22); }
-    .btn-create:active { transform: scale(0.98); }
-    .list-section { width: 100%; max-width: 430px; margin-top: 22px; padding-bottom: 30px; }
-    .list-header { font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px; padding-left: 4px; }
-    .project-card { background: #ffffff; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #eef2f6; }
-    .project-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .project-name { font-size: 14.5px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .action-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .btn-pill { border: none; border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .btn-open { background-color: #f1f5f9; color: #334155; }
-    .btn-share { background-color: #16a34a; color: #ffffff; }
-    .btn-delete { background-color: #ef4444; color: #ffffff; }
-    #viewerScreen { position: fixed; inset: 0; background: #ffffff; z-index: 9999; }
-    #viewerFrame { width: 100%; height: 100%; border: none; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 5000; }
-    .modal-box { background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 22px; box-shadow: 0 12px 35px rgba(0,0,0,0.2); max-height: 88vh; overflow-y: auto; }
-    .admin-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 500; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 10000; white-space: nowrap; }
-  </style>
-</head>
-<body>
-
-  <div id="viewerScreen" class="hidden">
-    <iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe>
-  </div>
-
-  <div id="builderScreen" class="main-card">
-    <div class="app-header">
-      <span class="rocket-btn" id="rocketBtn">🚀</span>
-      <h1 class="app-title">Drop Hosting ส่วนตัว</h1>
-    </div>
-
-    <div class="status-box">
-      <div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Cloud Mode)</div>
-      <div>สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที</div>
-    </div>
-
-    <div class="tab-bar">
-      <button id="tabPaste" class="tab-item active" type="button">วางโค้ด (Paste)</button>
-      <button id="tabUpload" class="tab-item" type="button">อัปโหลดไฟล์ (.html)</button>
-    </div>
-
-    <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
-
-    <div id="panePaste">
-      <textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
-    </div>
-
-    <div id="paneUpload" class="hidden">
-      <label class="upload-box">
-        <div style="font-size: 32px; margin-bottom: 6px;">📂</div>
-        <div id="uploadStatus" style="font-size: 13.5px; font-weight: 600; color: #475569;">แตะเพื่อเลือกไฟล์ .html</div>
-        <input id="fileInput" type="file" accept=".html,.htm" class="hidden">
-      </label>
-    </div>
-
-    <button id="createBtn" type="button" class="btn-create">สร้างและรันเว็บไซต์ทันที</button>
-  </div>
-
-  <div id="listSection" class="list-section">
-    <div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div>
-    <div id="projectList"></div>
-  </div>
-
-  <div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-        <strong style="font-size:16px; color:#0f172a;">🔐 ระบบหลังบ้าน (Admin)</strong>
-        <button id="closeAdminBtn" type="button" style="background:none; border:none; font-size:18px; cursor:pointer; color:#64748b;">✕</button>
-      </div>
-
-      <div id="adminLoginBox">
-        <p style="font-size:13px; color:#64748b; margin-bottom:12px;">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
-        <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน">
-        <button id="verifyPassBtn" type="button" class="btn-create">เข้าสู่ระบบหลังบ้าน</button>
-      </div>
-
-      <div id="adminPanelBox" class="hidden">
-        <div class="admin-section">
-          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">✏️ แก้ไขโค้ดเว็บไซต์ที่มีอยู่</div>
-          <select id="adminSelectProject" class="form-input" style="margin-bottom:8px; padding:10px;">
-            <option value="">-- เลือกโปรเจกต์ --</option>
-          </select>
-          <textarea id="adminEditCode" class="form-input" style="min-height:100px; margin-bottom:8px;" placeholder="โค้ด HTML..."></textarea>
-          <button id="saveEditBtn" type="button" class="btn-pill btn-share" style="width:100%; padding:10px;">บันทึกการแก้ไขโค้ด</button>
-        </div>
-
-        <div class="admin-section">
-          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔑 เปลี่ยนรหัสผ่านหลังบ้าน</div>
-          <div style="display:flex; gap:6px;">
-            <input id="newAdminPass" type="text" class="form-input" style="margin-bottom:0; padding:9px 12px; font-size:13px;" placeholder="ตั้งรหัสใหม่">
-            <button id="changePassBtn" type="button" class="btn-pill btn-create" style="width:auto; padding:0 14px; font-size:13px;">บันทึก</button>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button id="exportBtn" type="button" class="btn-pill btn-open" style="padding:11px; text-align:center;">📤 ส่งออกข้อมูลสำรอง (Backup)</button>
-          <label class="btn-pill btn-open" style="padding:11px; text-align:center; cursor:pointer;">
-            📥 นำเข้าข้อมูล (Restore)
-            <input id="importInput" type="file" accept=".json" class="hidden">
-          </label>
-          <button id="clearAllBtn" type="button" class="btn-pill btn-delete" style="padding:11px; text-align:center;">🗑️ ล้างข้อมูลทั้งหมด</button>
-        </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="exportBtn" type="button" class="btn-pill btn-open" style="padding:11px;text-align:center">📤 ส่งออกข้อมูลสำรอง (Backup)</button>
+        <label class="btn-pill btn-open" style="padding:11px;text-align:center;cursor:pointer">📥 นำเข้าข้อมูล (Restore)<input id="importInput" type="file" accept=".json" class="hidden"></label>
+        <button id="clearAllBtn" type="button" class="btn-pill btn-delete" style="padding:11px;text-align:center">🗑️ ล้างข้อมูลทั้งหมด</button>
       </div>
     </div>
   </div>
+</div>
 
-  <div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden"></div>
 
-  <script>
-    (function() {
-      var STORAGE_KEY = 'drop_hosting_projects_v2';
-      var PASS_KEY = 'drop_hosting_admin_pass_v2';
-      var activeTab = 'paste';
-      var uploadedCode = '';
-      var isViewerMode = false;
-      var toastTimer = null;
+<script>
+var SK='dh_p_v4',PK='dh_a_v4',tab='paste',upCode='',isView=false,tTimer=null;
+function enc(s){return window.btoa(unescape(encodeURIComponent(s)))}
+function dec(s){return decodeURIComponent(escape(window.atob(s)))}
+function toast(m){var e=document.getElementById('toast');if(!e)return;e.textContent=m;e.classList.remove('hidden');clearTimeout(tTimer);tTimer=setTimeout(function(){e.classList.add('hidden')},3000)}
+function getList(){try{var r=localStorage.getItem(SK);if(!r)return new Array();var d=JSON.parse(r);return Array.isArray(d)?d:new Array()}catch(e){return new Array()}}
+function setList(l){localStorage.setItem(SK,JSON.stringify(l))}
+function getUrl(p){return window.location.origin+window.location.pathname+'#view='+enc(p.code)+'&n='+encodeURIComponent(p.name)}
 
-      function encodeUTF8Base64(str) {
-        return btoa(unescape(encodeURIComponent(str)));
+function checkView(){
+  var h=window.location.hash||'';
+  if(h.indexOf('#view=')===0){
+    try{
+      var raw=h.slice(6),sep=raw.indexOf('&n=');
+      var b64=sep!==-1?raw.slice(0,sep):raw;
+      var title=sep!==-1?decodeURIComponent(raw.slice(sep+3)):'เว็บไซต์';
+      var html=dec(b64);
+      if(html){
+        isView=true;document.title=title;
+        document.getElementById('builderScreen').remove();
+        document.getElementById('listSection').remove();
+        document.getElementById('adminModal').remove();
+        var v=document.getElementById('viewerScreen');v.classList.remove('hidden');
+        document.getElementById('viewerFrame').srcdoc=html;
+        return true;
       }
+    }catch(e){}
+  }
+  return false;
+}
 
-      function decodeUTF8Base64(str) {
-        return decodeURIComponent(escape(atob(str)));
-      }
+function render(){
+  var list=getList();
+  document.getElementById('projectCount').textContent=list.length;
+  var box=document.getElementById('projectList');box.innerHTML='';
+  if(list.length===0){
+    var em=document.createElement('div');
+    em.style.cssText='background:#fff;border-radius:16px;padding:20px;text-align:center;color:#94a3b8;font-size:13.5px;border:1px solid #eef2f6';
+        em.textContent='ยังไม่มีเว็บไซต์ที่สร้างไว้';box.appendChild(em);return;
+  }
+  list.forEach(function(item){
+    var card=document.createElement('div');card.className='project-card';
+    var info=document.createElement('div');info.className='project-info';
+    var ic=document.createElement('span');ic.style.fontSize='18px';ic.textContent='🌐';
+    var nm=document.createElement('span');nm.className='project-name';nm.textContent=item.name;
+    info.appendChild(ic);info.appendChild(nm);
+    var btns=document.createElement('div');btns.className='action-btns';
+    var b1=document.createElement('button');b1.type='button';b1.className='btn-pill btn-open';b1.textContent='เปิดดู';
+    b1.onclick=function(){window.open(getUrl(item),'_blank')};
+    var b2=document.createElement('button');b2.type='button';b2.className='btn-pill btn-share';b2.textContent='คัดลอกส่งเพื่อน';
+    b2.onclick=async function(){
+      var full=getUrl(item),orig=b2.textContent;b2.textContent='กำลังย่อ...';b2.disabled=true;
+      var link=full;
+      try{
+        var api='https://is.gd;
+        var r=await fetch(api);
+        if(r.ok){var j=await r.json();if(j&&j.shorturl)link=j.shorturl}
+      }catch(e){}
+      try{await navigator.clipboard.writeText(link)}catch(e){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t)}
+      b2.textContent=orig;b2.disabled=false;
+      toast(link.indexOf('is.gd')!==-1?'📋 คัดลอกลิงก์สั้นแล้ว: '+link:'📋 คัดลอกลิงก์ส่งเพื่อนแล้ว!');
+    };
+    var b3=document.createElement('button');b3.type='button';b3.className='btn-pill btn-delete';b3.textContent='ลบ';
+    b3.onclick=function(){setList(getList().filter(function(p){return p.id!==item.id}));render();toast('🗑️ ลบเว็บไซต์แล้ว')};
+    btns.appendChild(b1);btns.appendChild(b2);btns.appendChild(b3);
+    card.appendChild(info);card.appendChild(btns);box.appendChild(card);
+  });
+}
 
-      function showToast(msg) {
-        var el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function() {
-          el.classList.add('hidden');
-        }, 3000);
-      }
+if(!checkView()){
+  document.getElementById('tabPaste').onclick=function(){tab='paste';this.classList.add('active');document.getElementById('tabUpload').classList.remove('active');document.getElementById('panePaste').classList.remove('hidden');document.getElementById('paneUpload').classList.add('hidden')};
+  document.getElementById('tabUpload').onclick=function(){tab='upload';this.classList.add('active');document.getElementById('tabPaste').classList.remove('active');document.getElementById('paneUpload').classList.remove('hidden');document.getElementById('panePaste').classList.add('hidden')};
+  document.getElementById('fileInput').onchange=function(e){var f=e.target.files.item(0);if(!f)return;document.getElementById('uploadStatus').textContent='✅ เลือกไฟล์: '+f.name;var ni=document.getElementById('projectName');if(!ni.value.trim())ni.value=f.name.replace(/\.[^/.]+$/,'');var rd=new FileReader();rd.onload=function(ev){upCode=ev.target.result};rd.readAsText(f)};
+  document.getElementById('createBtn').onclick=function(){
+    var list=getList(),name=document.getElementById('projectName').value.trim(),code=tab==='paste'?document.getElementById('projectCode').value:upCode;
+    if(!code||!code.trim())return toast('⚠️ กรุณาวางโค้ดหรือเลือกไฟล์ .html ก่อน');
+    if(!name)name='website-'+(list.length+1);
+    var fl=list.filter(function(x){return x.name!==name});fl.unshift({id:String(Date.now()),name:name,code:code});
+    setList(fl);render();
+    document.getElementById('projectName').value='';document.getElementById('projectCode').value='';upCode='';document.getElementById('uploadStatus').textContent='แตะเพื่อเลือกไฟล์ .html';
+    toast('✅ สร้างเว็บไซต์ "'+name+'" สำเร็จ!');
+  };
+  document.getElementById('rocketBtn').onclick=function(){if(isView)return;document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanelBox').classList.add('hidden');document.getElementById('adminPassInput').value='';document.getElementById('adminModal').classList.remove('hidden')};
+  document.getElementById('closeAdminBtn').onclick=function(){document.getElementById('adminModal').classList.add('hidden')};
+  function refSel(){
+    var l=getList(),s=document.getElementById('adminSelectProject');
+    s.innerHTML='<option value="">-- เลือกโปรเจกต์ --</option>';
+    l.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});
+    document.getElementById('adminEditCode').value='';
+  }
+  document.getElementById('verifyPassBtn').onclick=function(){if(document.getElementById('adminPassInput').value===(localStorage.getItem(PK)||'admin1234')){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanelBox').classList.remove('hidden');refSel()}else toast('❌ รหัสผ่านไม่ถูกต้อง')};
+  document.getElementById('adminSelectProject').onchange=function(){var v=this.value,p=getList().find(function(x){return x.id===v});document.getElementById('adminEditCode').value=p?p.code:''};
+  document.getElementById('saveEditBtn').onclick=function(){var id=document.getElementById('adminSelectProject').value;if(!id)return toast('⚠️ กรุณาเลือกโปรเจกต์ก่อน');var c=document.getElementById('adminEditCode').value;setList(getList().map(function(x){if(x.id===id)x.code=c;return x}));render();toast('✅ บันทึกการแก้ไขโค้ดแล้ว')};
+  document.getElementById('changePassBtn').onclick=function(){var np=document.getElementById('newAdminPass').value.trim();if(np.length<4)return toast('⚠️ รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');localStorage.setItem(PK,np);document.getElementById('newAdminPass').value='';toast('✅ เปลี่ยนรหัสผ่านหลังบ้านแล้ว')};
+  document.getElementById('exportBtn').onclick=function(){var b=new Blob(new Array(localStorage.getItem(SK)||'[]'),{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='drop-hosting-backup.json';a.click()};
+  document.getElementById('importInput').onchange=function(e){var f=e.target.files.item(0);if(!f)return;var r=new FileReader();r.onload=function(ev){try{var p=JSON.parse(ev.target.result);if(Array.isArray(p)){setList(p);render();refSel();toast('✅ กู้คืนข้อมูลสำเร็จ')}}catch(err){toast('❌ ไฟล์ไม่ถูกต้อง')}};r.readAsText(f)};
+  document.getElementById('clearAllBtn').onclick=function(){if(confirm('ยืนยันการลบเว็บไซต์ทั้งหมด?')){localStorage.removeItem(SK);render();refSel();toast('🗑️ ล้างข้อมูลทั้งหมดแล้ว')}};
+  render();
+}
+</script>
+</body>
+</html>
 
-      function checkViewerMode() {
-        var hash = window.location.hash || '';
-        if (hash.indexOf('#view=') === 0) {
-          try {
