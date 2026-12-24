@@ -186,3 +186,241 @@ if(!checkView()){
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Drop Hosting ส่วนตัว</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f6f9;color:#1e293b;min-height:100vh;padding:16px;display:flex;flex-direction:column;align-items:center}
+.hidden{display:none!important}
+.main-card{width:100%;max-width:430px;background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 4px 24px rgba(0,0,0,.04);border:1px solid #eef2f6;margin-top:6px}
+.app-header{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+.rocket-btn{font-size:26px;cursor:pointer;user-select:none}
+.app-title{font-size:21px;font-weight:700;color:#0f172a}
+.status-box{background:#e8f8f0;border:1px solid #c6f0da;color:#0d7a43;border-radius:16px;padding:12px 14px;text-align:center;font-size:13.5px;line-height:1.55;margin-bottom:20px}
+.status-title{font-weight:600}
+.tab-bar{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #e2e8f0;margin-bottom:18px}
+.tab-item{background:none;border:none;padding:10px 4px;font-size:14.5px;font-weight:600;color:#64748b;cursor:pointer;position:relative}
+.tab-item.active{color:#1a56db}
+.tab-item.active::after{content:'';position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:#1a56db;border-radius:3px 3px 0 0}
+.form-input{width:100%;border:1.5px solid #e2e8f0;border-radius:14px;padding:13px 15px;font-size:14.5px;color:#1e293b;background:#fff;outline:none;margin-bottom:14px}
+.form-input:focus{border-color:#1a56db}
+textarea.form-input{min-height:155px;resize:vertical;line-height:1.5;font-size:13.5px}
+.upload-box{border:2px dashed #cbd5e1;border-radius:16px;padding:34px 16px;text-align:center;background:#f8fafc;cursor:pointer;margin-bottom:14px;display:block}
+.btn-create{width:100%;background:#1557c0;color:#fff;border:none;border-radius:14px;padding:14px;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,87,192,.22)}
+.list-section{width:100%;max-width:430px;margin-top:22px;padding-bottom:30px}
+.list-header{font-size:15.5px;font-weight:700;color:#0f172a;margin-bottom:12px;padding-left:4px}
+.project-card{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.03);border:1px solid #eef2f6}
+.project-info{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.project-name{font-size:14.5px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.action-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn-pill{border:none;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-open{background:#f1f5f9;color:#334155}
+.btn-share{background:#16a34a;color:#fff}
+.btn-delete{background:#ef4444;color:#fff}
+#viewerScreen{position:fixed;inset:0;background:#fff;z-index:9999}
+#viewerFrame{width:100%;height:100%;border:none}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5000}
+.modal-box{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.2);max-height:88vh;overflow-y:auto}
+.admin-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:10000;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="viewerScreen" class="hidden"><iframe id="viewerFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"></iframe></div>
+<div id="builderScreen" class="main-card">
+  <div class="app-header"><span class="rocket-btn" id="rocketBtn">🚀</span><h1 class="app-title">Drop Hosting ส่วนตัว</h1></div>
+  <div class="status-box"><div class="status-title">🟢 ระบบออนไลน์ 24 ชม. (Ultra Compress)</div><div>บีบอัดโค้ดสูงสุด สร้างลิงก์สั้นส่งเพื่อนได้ทันที</div></div>
+  <div class="tab-bar">
+    <button id="tabPaste" class="tab-item active" type="button">วางโค้ด (Paste)</button>
+    <button id="tabUpload" class="tab-item" type="button">อัปโหลดไฟล์ (.html)</button>
+  </div>
+  <input id="projectName" type="text" class="form-input" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
+  <div id="panePaste"><textarea id="projectCode" class="form-input" spellcheck="false" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea></div>
+  <div id="paneUpload" class="hidden">
+    <label class="upload-box"><div style="font-size:32px;margin-bottom:6px">📂</div><div id="uploadStatus" style="font-size:13.5px;font-weight:600;color:#475569">แตะเพื่อเลือกไฟล์ .html</div><input id="fileInput" type="file" accept=".html,.htm" class="hidden"></label>
+  </div>
+  <button id="createBtn" type="button" class="btn-create">สร้างและรันเว็บไซต์ทันที</button>
+</div>
+<div id="listSection" class="list-section"><div class="list-header">📁 เว็บไซต์ที่สร้างไว้ (<span id="projectCount">0</span>)</div><div id="projectList"></div></div>
+<div id="adminModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px">
+      <strong style="font-size:16px;color:#0f172a">🔐 ระบบหลังบ้าน (Admin)</strong>
+      <button id="closeAdminBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b">✕</button>
+    </div>
+    <div id="adminLoginBox">
+      <p style="font-size:13px;color:#64748b;margin-bottom:12px">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>admin1234</b>)</p>
+      <input id="adminPassInput" type="password" class="form-input" placeholder="รหัสผ่านหลังบ้าน">
+      <button id="verifyPassBtn" type="button" class="btn-create">เข้าสู่ระบบหลังบ้าน</button>
+    </div>
+    <div id="adminPanelBox" class="hidden">
+      <div class="admin-section">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">✏️ แก้ไขโค้ดเว็บไซต์ที่มีอยู่</div>
+        <select id="adminSelectProject" class="form-input" style="margin-bottom:8px;padding:10px"><option value="">-- เลือกโปรเจกต์ --</option></select>
+        <textarea id="adminEditCode" class="form-input" style="min-height:100px;margin-bottom:8px" placeholder="โค้ด HTML..."></textarea>
+        <button id="saveEditBtn" type="button" class="btn-pill btn-share" style="width:100%;padding:10px">บันทึกการแก้ไขโค้ด</button>
+      </div>
+      <div class="admin-section">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">🔑 เปลี่ยนรหัสผ่านหลังบ้าน</div>
+        <div style="display:flex;gap:6px">
+          <input id="newAdminPass" type="text" class="form-input" style="margin-bottom:0;padding:9px 12px;font-size:13px" placeholder="ตั้งรหัสใหม่">
+          <button id="changePassBtn" type="button" class="btn-pill btn-create" style="width:auto;padding:0 14px;font-size:13px">บันทึก</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="exportBtn" type="button" class="btn-pill btn-open" style="padding:11px;text-align:center">📤 ส่งออกข้อมูลสำรอง (Backup)</button>
+        <label class="btn-pill btn-open" style="padding:11px;text-align:center;cursor:pointer">📥 นำเข้าข้อมูล (Restore)<input id="importInput" type="file" accept=".json" class="hidden"></label>
+        <button id="clearAllBtn" type="button" class="btn-pill btn-delete" style="padding:11px;text-align:center">🗑️ ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+var SK='dh_p_v7',PK='dh_a_v7',tab='paste',upCode='',isView=false,tTimer=null;
+function toast(m){var e=document.getElementById('toast');if(!e)return;e.textContent=m;e.classList.remove('hidden');clearTimeout(tTimer);tTimer=setTimeout(function(){e.classList.add('hidden')},3200)}
+function getList(){try{var r=localStorage.getItem(SK);if(!r)return new Array();var d=JSON.parse(r);return Array.isArray(d)?d:new Array()}catch(e){return new Array()}}
+function setList(l){localStorage.setItem(SK,JSON.stringify(l))}
+
+function minifyHtml(str){
+  return str.replace(/<!--[\s\S]*?-->/g,'').replace(/\r?\n|\r/g,' ').replace(/\s{2,}/g,' ').replace(/>\s+</g,'><').trim();
+}
+
+async function compressGzip(str){
+  var mini=minifyHtml(str);
+  if(typeof CompressionStream==='undefined'){
+    return 'b:'+window.btoa(unescape(encodeURIComponent(mini))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  var blob=new Blob(new Array(mini));
+  var stream=blob.stream().pipeThrough(new CompressionStream('deflate-raw'));
+  var buf=await new Response(stream).arrayBuffer();
+  var bytes=new Uint8Array(buf),bin='';
+  for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes.at(i));
+  return 'g:'+window.btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+async function decompressGzip(token){
+  var mode=token.slice(0,2);
+  var b64=token.slice(2).replace(/-/g,'+').replace(/_/g,'/');
+  while(b64.length%4)b64+='=';
+  var bin=window.atob(b64);
+  if(mode==='b:')return decodeURIComponent(escape(bin));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes.set(new Array(bin.charCodeAt(i)),i);
+  var stream=new Blob(new Array(bytes)).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return await new Response(stream).text();
+}
+
+async function buildUrl(p){
+  var base=window.location.origin+window.location.pathname;
+  var packed=await compressGzip(p.code);
+  return base+'#u='+packed+'&n='+encodeURIComponent(p.name);
+}
+
+async function checkView(){
+  var h=window.location.hash||'';
+  try{
+    if(h.indexOf('#u=')===0){
+      var raw=h.slice(3),sep=raw.indexOf('&n=');
+      var tok=sep!==-1?raw.slice(0,sep):raw;
+      var title=sep!==-1?decodeURIComponent(raw.slice(sep+3)):'เว็บไซต์';
+      var html=await decompressGzip(tok);
+      if(html){
+        isView=true;document.title=title;
+        document.getElementById('builderScreen').remove();
+        document.getElementById('listSection').remove();
+        document.getElementById('adminModal').remove();
+        var v=document.getElementById('viewerScreen');v.classList.remove('hidden');
+        document.getElementById('viewerFrame').srcdoc=html;
+        return true;
+      }
+    }else if(h.indexOf('#view=')===0){
+      var raw2=h.slice(6),sep2=raw2.indexOf('&n=');
+      var b64=sep2!==-1?raw2.slice(0,sep2):raw2;
+      var title2=sep2!==-1?decodeURIComponent(raw2.slice(sep2+3)):'เว็บไซต์';
+      var html2=decodeURIComponent(escape(window.atob(b64)));
+      if(html2){
+        isView=true;document.title=title2;
+        document.getElementById('builderScreen').remove();
+        document.getElementById('listSection').remove();
+        document.getElementById('adminModal').remove();
+        var v2=document.getElementById('viewerScreen');v2.classList.remove('hidden');
+        document.getElementById('viewerFrame').srcdoc=html2;
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+
+async function shortenUrl(longUrl){
+  try{
+    var r1=await fetch('https://'+'https://tinyurl.com);
+    if(r1.ok){var t1=(await r1.text()).trim();if(t1.indexOf('http')===0)return t1;}
+  }catch(e){}
+  try{
+    var r2=await fetch('https://'+'is.gd/create.php?format=json&url='+encodeURIComponent(longUrl));
+    if(r2.ok){var j2=await r2.json();if(j2&&j2.shorturl)return j2.shorturl;}
+  }catch(e){}
+  return longUrl;
+}
+
+function render(){
+  var list=getList();
+  document.getElementById('projectCount').textContent=list.length;
+  var box=document.getElementById('projectList');box.innerHTML='';
+  if(list.length===0){
+    var em=document.createElement('div');
+    em.style.cssText='background:#fff;border-radius:16px;padding:20px;text-align:center;color:#94a3b8;font-size:13.5px;border:1px solid #eef2f6';
+    em.textContent='ยังไม่มีเว็บไซต์ที่สร้างไว้';box.appendChild(em);return;
+  }
+  list.forEach(function(item){
+    var card=document.createElement('div');card.className='project-card';
+    var info=document.createElement('div');info.className='project-info';
+    var ic=document.createElement('span');ic.style.fontSize='18px';ic.textContent='🌐';
+    var nm=document.createElement('span');nm.className='project-name';nm.textContent=item.name;
+    info.appendChild(ic);info.appendChild(nm);
+    var btns=document.createElement('div');btns.className='action-btns';
+    var b1=document.createElement('button');b1.type='button';b1.className='btn-pill btn-open';b1.textContent='เปิดดู';
+    b1.onclick=async function(){var u=await buildUrl(item);window.open(u,'_blank')};
+    var b2=document.createElement('button');b2.type='button';b2.className='btn-pill btn-share';b2.textContent='คัดลอกส่งเพื่อน';
+    b2.onclick=async function(){
+      var orig=b2.textContent;b2.textContent='กำลังบีบอัด...';b2.disabled=true;
+      var full=await buildUrl(item);
+      var link=await shortenUrl(full);
+      try{await navigator.clipboard.writeText(link)}catch(e){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t)}
+      b2.textContent=orig;b2.disabled=false;
+      toast(link.length<60?'📋 ได้ลิงก์สั้นแล้ว: '+link:'📋 คัดลอกลิงก์บีบอัดแล้ว ('+link.length+' ตัวอักษร)');
+    };
+    var b3=document.createElement('button');b3.type='button';b3.className='btn-pill btn-delete';b3.textContent='ลบ';
+    b3.onclick=function(){setList(getList().filter(function(p){return p.id!==item.id}));render();toast('🗑️ ลบเว็บไซต์แล้ว')};
+    btns.appendChild(b1);btns.appendChild(b2);btns.appendChild(b3);
+    card.appendChild(info);card.appendChild(btns);box.appendChild(card);
+  });
+}
+
+(async function(){
+  if(await checkView())return;
+  document.getElementById('tabPaste').onclick=function(){tab='paste';this.classList.add('active');document.getElementById('tabUpload').classList.remove('active');document.getElementById('panePaste').classList.remove('hidden');document.getElementById('paneUpload').classList.add('hidden')};
+  document.getElementById('tabUpload').onclick=function(){tab='upload';this.classList.add('active');document.getElementById('tabPaste').classList.remove('active');document.getElementById('paneUpload').classList.remove('hidden');document.getElementById('panePaste').classList.add('hidden')};
+  document.getElementById('fileInput').onchange=function(e){var f=e.target.files.item(0);if(!f)return;document.getElementById('uploadStatus').textContent='✅ เลือกไฟล์: '+f.name;var ni=document.getElementById('projectName');if(!ni.value.trim())ni.value=f.name.replace(/\.[^/.]+$/,'');var rd=new FileReader();rd.onload=function(ev){upCode=ev.target.result};rd.readAsText(f)};
+  document.getElementById('createBtn').onclick=function(){
+    var list=getList(),name=document.getElementById('projectName').value.trim(),code=tab==='paste'?document.getElementById('projectCode').value:upCode;
+    if(!code||!code.trim())return toast('⚠️ กรุณาวางโค้ดหรือเลือกไฟล์ .html ก่อน');
+    if(!name)name='website-'+(list.length+1);
+    var fl=list.filter(function(x){return x.name!==name});fl.unshift({id:String(Date.now()),name:name,code:code});
+    setList(fl);render();
+    document.getElementById('projectName').value='';document.getElementById('projectCode').value='';upCode='';document.getElementById('uploadStatus').textContent='แตะเพื่อเลือกไฟล์ .html';
+    toast('✅ สร้างเว็บไซต์ "'+name+'" สำเร็จ!');
+  };
+  document.getElementById('rocketBtn').onclick=function(){if(isView)return;document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanelBox').classList.add('hidden');document.getElementById('adminPassInput').value='';document.getElementById('adminModal').classList.remove('hidden')};
+  document.getElementById('closeAdminBtn').onclick=function(){document.getElementById('adminModal').classList.add('hidden')};
+  function refSel(){var l=getList(),s=document.getElementById('adminSelectProject');s.innerHTML='<option value="">-- เลือกโปรเจกต์ --</option>';l.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});document.getElementById('adminEditCode').value=''}
+  document.getElementById('verifyPassBtn').onclick=function(){if(document.getElementById('adminPassInput').value===(localStorage.getItem(PK)||'admin1234')){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanelBox').classList.remove('hidden');refSel()}else toast('❌ รหัสผ่านไม่ถูกต้อง')};
+  document.getElementById('adminSelectProject').onchange=function(){var v=this.value,p=getList().find(function(x){return x.id===v});document.getElementById('adminEditCode').value=p?p.code:''};
+  document.getElementById('saveEditBtn').onclick=function(){var id=document.getElementById('adminSelectProject').value;if(!id)return toast('⚠️ กรุณาเลือกโปรเจกต์ก่อน');var c=document.getElementById('adminEditCode').value;setList(getList().map(function(x){if(x.id===id)x.code=c;return x}));render();toast('✅ บันทึกการแก้ไขโค้ดแล้ว')};
+  document.getElementById('changePassBtn').onclick=function(){var np=document.getElementById('newAdminPass').value.trim();if(np.length<4)return toast('⚠️ รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');localStorage.setItem(PK,np);document.getElementById('newAdminPass').value='';toast('✅ เปลี่ยนรหัสผ่านหลังบ้านแล้ว')};
